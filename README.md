@@ -1,103 +1,110 @@
 <p align="center">
-  <img src="docs/assets/banner_noir.png" alt="FolioBridge Film Noir Hero Banner" width="100%">
+  <img src="docs/assets/banner_noir.png" alt="FolioBridge" width="100%">
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-10b981?style=flat-square"></a>
-  <img alt="Python 3.11+ Stdlib" src="https://img.shields.io/badge/Python-3.11%2B%20%C2%B7%200%20pip%20deps-6366f1?style=flat-square">
-  <img alt="Zero-VRAM UKS" src="https://img.shields.io/badge/Memory-Zero--VRAM%20UKS%20%2B%20FTS5-06b6d4?style=flat-square">
-  <img alt="MCP 2025-11-25" src="https://img.shields.io/badge/MCP-2025--11--25%20Native-8b5cf6?style=flat-square">
-  <img alt="Release v0.1.0-alpha.1" src="https://img.shields.io/badge/Release-v0.1.0--alpha.1-f59e0b?style=flat-square">
+  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-10b981?style=flat-square"></a>
+  <img alt="Zero Dependencies" src="https://img.shields.io/badge/pip%20deps-0-6366f1?style=flat-square">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-334155?style=flat-square">
+  <img alt="v0.1.0-alpha.1" src="https://img.shields.io/badge/status-v0.1.0--alpha.1-f59e0b?style=flat-square">
 </p>
 
 # FolioBridge
 
-**Local-First AI Project Manager & Portfolio Control Center — Zero-VRAM UKS Graph Memory, WIP-Guarded Kanban, Native MCP Server, and Plain-English Prompt Reports.**
+**A local-first project manager for indie devs juggling way too many repos.**
 
-> **Zero pip dependencies.** Pure Python 3.11+ standard library core. Zero Docker containers. Zero external UI CDNs. Runs on any laptop or 4 GB+ GPU — offline, private, and grounded in real repository evidence.
+I'm an indie developer building a lot of projects on my own hardware. Every project manager I tried either wanted a monthly subscription, needed Docker + Postgres + Redis just to hold a todo list, or had no clue whether my code actually built or passed tests.
+
+Meanwhile, coding agents like Claude Code, Cursor, and Antigravity are great *inside* one repo — until you close the window, switch to another project, and spend twenty minutes trying to remember what broke last week and what you were supposed to finish first.
+
+So I built **FolioBridge**. No cloud account. No Docker. **Zero pip dependencies.** Just Python's standard library, local SQLite, plain Markdown briefs, and a clean local dashboard that runs on anything from an old laptop to a 4 GB GPU.
 
 ---
-
-## Live Film Noir Architecture Showcase
 
 <p align="center">
-  <img src="docs/assets/anim_foliobridge_noir.gif" alt="FolioBridge Noir Animated Architecture Overview" width="92%">
+  <img src="docs/assets/anim_foliobridge_noir.gif" alt="FolioBridge Noir Preview" width="92%">
 </p>
 
-| Meridian Control Center (`WIP <= 3`) | Zero-VRAM UKS Graph Memory |
-| :---: | :---: |
-| ![Meridian Control Center — Noir](docs/assets/control_center_noir.png) | ![Zero-VRAM UKS Graph Memory — Noir](docs/assets/arch_uks_noir.png) |
-| *Daily local cockpit protecting focus, verifying Done evidence, and streaming live guidance.* | *Typed weighted graph + monotonic safety gates + anti-poisoning verifier writes at 0 MB VRAM.* |
+## What it actually does
 
-| Native MCP `2025-11-25` Bridge | Hardware-Aware Silicon Budgeting |
-| :---: | :---: |
-| ![Native MCP Bridge — Noir](docs/assets/mcp_bridge_noir.png) | ![Hardware-Aware Local AI — Noir](docs/assets/hardware_silicon_noir.png) |
-| *Expose portfolio priorities, gates, and memory directly to Claude Code, Cursor, Antigravity & Windsurf.* | *Auto-profiles CPU, RAM, and GPU (4 GB–24 GB+) to size safe local `llama.cpp` / Ollama / Cloud tiers.* |
+- **Scans a folder full of repos without messing with them.** Point `foliobridge init` at your projects folder and it finds your git repos, counts real lines of code and test files, spots CI and `.specify/` specs, and writes starter briefs into a private `.foliobridge/` folder.
+- **Stops you from working on nine things at once.** Indie devs love starting projects and hate closing the last 10%. FolioBridge caps active `in_progress` tasks at **3** by default (you can override it when you really mean it, and it asks for real exit proof — a commit SHA or test count — before calling something done).
+- **Remembers your lessons without burning VRAM.** Your approved notes go into local SQLite FTS5, and **UKS** (a tiny weighted knowledge graph in the same SQLite file) tracks dependencies and release gates at **0 MB VRAM** — useful for plain CLI scripts *and* LLMs alike. Even better: AI agents can only *propose* graph changes; they never silently overwrite your truth.
+- **Respects whatever hardware you actually own.** Run `foliobridge probe` and it checks your real CPU, RAM, and GPU, then tells you what fits safely — whether you're running pure CPU, a 4 GB card, a 24 GB rig, `llama.cpp`, Ollama, or your own API key.
+- **Keeps secrets out of dumb places.** Built-in DLP catches private keys, API tokens, JWTs, and raw user home paths before they ever land in a task, brief, memory note, or exported report.
 
 ---
 
-## Why FolioBridge?
+## Try it in 30 seconds
 
-Modern founders, indie studios, and staff engineers don't manage one repo in isolation — they orchestrate **5 to 50+ repositories alongside AI coding agents**.
-
-- **Grounded in Code Truth:** Auto-discovers repositories, LOC, test suites (`pytest`, `jest`, `vitest`, `cargo`, `go`), git health, and `github/spec-kit` `.specify/` specs without manual boilerplate.
-- **Meridian — Executive PM Conductor ("Personality for Prosperity"):** Separates hard, unvarnished engineering truth from constructive coaching, enforces `WIP <= 3` active tracks, and never mutates state silently.
-- **Compounding Zero-VRAM Memory:** Combines **SQLite + FTS5 BM25 Playbook Memory** (with ChatML LoRA JSONL export) and a **Verifier-Gated UKS (Universal Knowledge Store)** graph that serves both non-LLM processes and LLMs in `< 5 ms`.
-- **Sixth-Law DLP & Loopback Sovereignty:** Fail-closed scanning blocks private keys, API tokens, JWTs, and raw OS user home paths across every stored brief, task, lesson, and report.
-
----
-
-## 60-Second Quickstart
+No `pip install` needed. Clone it and run the 5-project demo portfolio right out of the box:
 
 ```bash
-# 1. Clone FolioBridge (zero pip installs required!)
 git clone https://github.com/kirklasalle/FolioBridge.git
 cd FolioBridge
 
-# 2. Launch the bundled 5-project demo portfolio (< 2 seconds)
+# Spin up the 5-repo demo portfolio (< 2 seconds)
 PYTHONPATH=src python -m foliobridge demo
 
-# 3. Or initialize on your own multi-repo projects folder
-PYTHONPATH=src python -m foliobridge init /path/to/your/projects
-
-# 4. Inspect portfolio status, WIP tasks, Playbook Memory, or host silicon
+# See what's going on
 PYTHONPATH=src python -m foliobridge status
 PYTHONPATH=src python -m foliobridge tasks
 PYTHONPATH=src python -m foliobridge memory --search "WIP"
 PYTHONPATH=src python -m foliobridge probe --markdown
 ```
 
-*(Windows PowerShell: `$env:PYTHONPATH="src"; python -B -m foliobridge demo` — or install CLI shims with `pip install --no-build-isolation -e .`)*
+*(On Windows PowerShell: `$env:PYTHONPATH="src"; python -B -m foliobridge demo`)*
+
+Ready to point it at your own code?
+
+```bash
+PYTHONPATH=src python -m foliobridge init /path/to/your/projects --name "My Studio" --operator "Your Name"
+```
+
+If you want the `foliobridge` / `fb` command directly on your `PATH`, install it editable with `pip install --no-build-isolation -e .`.
 
 ---
 
-## Documentation & Illustrated Wiki Suite
+## A quick look inside
 
-| Resource | Description |
-| :--- | :--- |
-| **[Product Requirements Document (PRD)](docs/PRD.md)** | Executive vision, personas, market positioning, functional gates, and `v0.1` → `v0.2` roadmap. |
-| **[User Guide](docs/USER_GUIDE.md)** | 60-second setup, `demo` vs. `init`, WIP mastery, Playbook Memory, prioritization thinking, and safety. |
-| **[Developer Guide](docs/DEVELOPER_GUIDE.md)** | Zero-dep architecture, UKS DDL & anti-poisoning contract, MCP `2025-11-25` stdio guide, and CI gates. |
-| **[Illustrated Wiki (`wiki/Home.md`)](wiki/Home.md)** | 8-page deep-dive Film Noir Wiki covering Quickstart, UKS, MCP, Hardware AI, Meridian, and Security. |
-| **[MCP Client Configs](configs/mcp-clients/)** | 1-click JSON configs for Claude Code, Claude Desktop, Cursor, Windsurf, and Antigravity. |
-| **[Security Policy](SECURITY.md)** | Loopback-only threat model, Sixth-Law DLP guarantees, and responsible disclosure. |
-| **[Changelog](CHANGELOG.md)** | Detailed release notes and milestone progress. |
+| Focus Kanban & Meridian | Zero-VRAM UKS Graph Memory |
+| :---: | :---: |
+| ![Meridian Control Center](docs/assets/control_center_noir.png) | ![Zero-VRAM UKS Graph Memory](docs/assets/arch_uks_noir.png) |
+| *Three active slots max, real test numbers, and a sidekick that helps you finish what you started.* | *Weighted links and release gates in plain SQLite. Fast for scripts, safe from LLM hallucinations.* |
 
----
-
-## Roadmap (`v0.1.0`)
-
-- [x] **Milestone 1 (`v0.1.0-alpha.1`):** Apache-2.0 clean scaffold, zero-dep core (`config`, `dlp`, `tasks`, `memory`, `hw_probe`, `scanner`, `council`), 5-repo demo portfolio, CLI, CI matrix, Film Noir visual suite, PRD/Guides/Wiki, and strict public hygiene tests.
-- [ ] **Milestone 2 (`v0.1.0-alpha.2`):** Zero-VRAM SQLite UKS Graph Engine (`uks_nodes`, `uks_edges`, `uks_proposals`, monotonic `requires_gate`) + 5-factor critical-path priority engine.
-- [ ] **Milestone 3 (`v0.1.0-beta.1`):** 4-tier AI Router (Grounded, `llama.cpp`, Ollama, DLP-scrubbed BYOK Cloud) + 11-tool Native Outbound MCP `2025-11-25` Stdio Server.
-- [ ] **Milestone 4 (`v0.1.0-rc.1`):** Unified Zero-CDN Dual-Surface Web UI (`/` Control Center + `/overview/` Executive Summary & Standalone HTML Prompt Report).
-- [ ] **Milestone 5 (`v0.1.0` GA):** 20-second Film Noir pitch clip, live GitHub Pages interactive demo, and public tagged release with SHA-256 checksums.
+| Native MCP Bridge | Honest Hardware Sizing |
+| :---: | :---: |
+| ![Native MCP Bridge](docs/assets/mcp_bridge_noir.png) | ![Hardware-Aware Local AI](docs/assets/hardware_silicon_noir.png) |
+| *Hand tasks, rules, and context straight to Claude Code, Cursor, Windsurf, or Antigravity.* | *No assumptions about your rig — checks your real GPU and RAM before touching a model.* |
 
 ---
 
-## Security & License
+## Where this is right now (honest roadmap)
 
-![Sixth-Law DLP & Loopback Sovereignty — Noir](docs/assets/security_dlp_noir.png)
+This is an active indie build — here's what works today and what's landing next:
 
-Licensed under the **Apache License, Version 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).  
-*Created by Kirk LaSalle.*
+- [x] **M1 (`v0.1.0-alpha.1` — live now):** Zero-dep Python core (`config`, `dlp`, `tasks`, `memory`, `hw_probe`, `scanner`), 5-repo demo, `init`/`status`/`tasks`/`memory`/`probe` CLI, Meridian persona files, 3-OS CI, and strict zero-leak tests.
+- [ ] **M2:** Zero-VRAM SQLite **UKS** graph (`uks_nodes`, `uks_edges`, `uks_proposals`) + transparent 5-factor priority scoring.
+- [ ] **M3:** 4-way AI router (instant local Grounded mode, `llama.cpp`, Ollama, BYOK remote) + 11-tool native **MCP** stdio server.
+- [ ] **M4:** Zero-CDN local web UI (Control Center + Executive Overview + 1-click printable HTML Project Report with copyable prompts for every repo).
+- [ ] **M5:** 20-second pitch video, live GitHub Pages demo, and `v0.1.0` public release.
+
+---
+
+## Docs, Wiki & Security
+
+If you want the deeper details without digging through source code first:
+
+- **[User Guide](docs/USER_GUIDE.md)** — everyday CLI workflows, prioritization notes, and memory tips
+- **[Developer Guide](docs/DEVELOPER_GUIDE.md)** — module map, UKS design, MCP stdio rules, and running tests
+- **[PRD](docs/PRD.md)** — full design spec and `v0.1` → `v0.2` plan
+- **[Illustrated Wiki](wiki/Home.md)** — 8 deep-dive pages covering Quickstart, UKS, MCP, Hardware, Meridian, and Security
+- **[MCP Client Snippets](configs/mcp-clients/)** — drop-in JSON configs for Claude Code, Cursor, Windsurf, Antigravity & Claude Desktop
+- **[Changelog](CHANGELOG.md)** & **[Security Policy](SECURITY.md)**
+
+![Sixth-Law DLP & Loopback Sovereignty](docs/assets/security_dlp_noir.png)
+
+---
+
+Built by **Kirk LaSalle** — indie developer, building great stuff one shipped milestone at a time.  
+Licensed under **[Apache-2.0](LICENSE)** (see [NOTICE](NOTICE)).
