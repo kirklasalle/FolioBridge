@@ -72,6 +72,13 @@ Today's tooling leaves a glaring structural gap:
 - **`/` Control Center:** Live silicon strip, 4-column WIP-guarded Kanban, UKS Graph & Proposals drawer, Playbook Memory + LoRA export, Engineering Ops, Atomic Brief Editor, and Meridian SSE Workbench.
 - **`/overview/` Executive Overview & Standalone Report Generator:** Plain-English Portfolio Summary, Priority Projects first, full breakdown of every project with suggested next steps & 1-click Copy Prompt, plus 1-click printable standalone HTML export (`Project_Report_and_Status_YYYY-MM-DD.html`).
 
+### 4.7 First-Class Periodic Audit Cycle (`Begin → Complete Milestones → Audit → Repeat Until Complete`)
+- **Mandatory Milestone Gate:** Every project lifecycle runs as a closed audit loop backed by the **3-Mode Principal-Engineer Audit Protocol (`docs/AUDIT_PROTOCOL.md`)**:
+  - **Mode 1 (Full Agnostic):** Unbiased baseline truth at project start and periodic checkpoints.
+  - **Mode 2 (Goal-Factored):** Segregated Goal Overlay producing Dual Verdicts (`Agnostic` vs. `Goal-Factored`), Verdict Delta, and `Goal-Critical Path` vs. `General Hygiene` roadmaps.
+  - **Mode 3 (`3A`/`3B` Acute Surgical 1-Hop):** Exhaustive line-by-line review of a changed surface + all direct 1-hop dependencies.
+- **Closed-Loop Compounding:** Confirmed audit blockers feed `tasks.json`, verified gate rules & outcomes write deterministically into Zero-VRAM **UKS** (`requires_gate`, `caused_outcome`), approved lessons enter **FTS5 Playbook Memory**, and novel R&D (`NOV-*`) extracts cleanly into an R&D Continuity Register.
+
 ---
 
 ## 5. Non-Functional Requirements & Acceptance Gates

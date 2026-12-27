@@ -46,6 +46,7 @@ FolioBridge stores both Playbook Memory (`lessons`, `lessons_fts`, `briefings`) 
 - **8 Edge Types:** `is_a`, `part_of`, `depends_on`, `blocks`, `requires_gate`, `caused_outcome`, `uses_runtime`, `overrides`.
 - **Monotonic Safety Rule:** When walking `is_a` / `part_of` ancestors up to 3 hops, any edge with `monotonic_safe = 1` (`requires_gate`, `dlp_forbids`) **cannot be weakened or suppressed** by a child `overrides` edge.
 - **Deterministic Non-LLM Use:** `uks.effective_gates(project_id)`, `uks.critical_path_blockers(project_id)`, and `uks.hardware_envelope()` run in `< 5 ms` with `0 MB` VRAM and `0` LLM tokens.
+- **Periodic Audit Feedback Loop (`Begin → Complete Milestones → Audit → Repeat Until Complete`):** Every FolioBridge milestone closes with a read-only pass of [`docs/AUDIT_PROTOCOL.md`](AUDIT_PROTOCOL.md). Confirmed audit verifiers are authorized deterministic writers to UKS (`requires_gate`, `caused_outcome`), while novel architectures (`NOV-*`) extract into an R&D Continuity Register rather than being discarded during refactoring.
 
 ---
 

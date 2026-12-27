@@ -29,6 +29,7 @@ So I built **FolioBridge**. No cloud account. No Docker. **Zero pip dependencies
 
 - **Scans a folder full of repos without messing with them.** Point `foliobridge init` at your projects folder and it finds your git repos, counts real lines of code and test files, spots CI and `.specify/` specs, and writes starter briefs into a private `.foliobridge/` folder.
 - **Stops you from working on nine things at once.** Indie devs love starting projects and hate closing the last 10%. FolioBridge caps active `in_progress` tasks at **3** by default (you can override it when you really mean it, and it asks for real exit proof — a commit SHA or test count — before calling something done).
+- **Makes periodic audits part of the build loop.** Real quality isn't a straight line — it's **Begin → Complete Milestones → Audit → Repeat Until Complete**. FolioBridge pairs a 3-mode read-only Principal-Engineer audit protocol (`Full Agnostic`, `Goal-Factored`, and `Acute 1-Hop Surgical`) with host silicon probing so every milestone gets verified before debt silently piles up.
 - **Remembers your lessons without burning VRAM.** Your approved notes go into local SQLite FTS5, and **UKS** (a tiny weighted knowledge graph in the same SQLite file) tracks dependencies and release gates at **0 MB VRAM** — useful for plain CLI scripts *and* LLMs alike. Even better: AI agents can only *propose* graph changes; they never silently overwrite your truth.
 - **Respects whatever hardware you actually own.** Run `foliobridge probe` and it checks your real CPU, RAM, and GPU, then tells you what fits safely — whether you're running pure CPU, a 4 GB card, a 24 GB rig, `llama.cpp`, Ollama, or your own API key.
 - **Keeps secrets out of dumb places.** Built-in DLP catches private keys, API tokens, JWTs, and raw user home paths before they ever land in a task, brief, memory note, or exported report.
@@ -77,6 +78,11 @@ If you want the `foliobridge` / `fb` command directly on your `PATH`, install it
 | ![Native MCP Bridge](docs/assets/mcp_bridge_noir.png) | ![Hardware-Aware Local AI](docs/assets/hardware_silicon_noir.png) |
 | *Hand tasks, rules, and context straight to Claude Code, Cursor, Windsurf, or Antigravity.* | *No assumptions about your rig — checks your real GPU and RAM before touching a model.* |
 
+| Periodic Audit Cycle | Sixth-Law DLP & Loopback Sovereignty |
+| :---: | :---: |
+| ![Periodic Audit Cycle](docs/assets/audit_cycle_noir.png) | ![Sixth-Law DLP & Loopback Sovereignty](docs/assets/security_dlp_noir.png) |
+| *Begin → Complete Milestones → Audit → Repeat Until Complete. Findings feed straight back into tasks, UKS gates, and memory.* | *Loopback-only local server with fail-closed secret and path protection.* |
+
 ---
 
 ## Where this is right now (honest roadmap)
@@ -95,14 +101,13 @@ This is an active indie build — here's what works today and what's landing nex
 
 If you want the deeper details without digging through source code first:
 
-- **[User Guide](docs/USER_GUIDE.md)** — everyday CLI workflows, prioritization notes, and memory tips
+- **[User Guide](docs/USER_GUIDE.md)** — everyday CLI workflows, prioritization notes, audit cadence, and memory tips
+- **[Periodic Audit Protocol (`v2.1`)](docs/AUDIT_PROTOCOL.md)** — the 3-mode read-only Principal-Engineer audit playbook (*Begin → Complete Milestones → Audit → Repeat Until Complete*)
 - **[Developer Guide](docs/DEVELOPER_GUIDE.md)** — module map, UKS design, MCP stdio rules, and running tests
 - **[PRD](docs/PRD.md)** — full design spec and `v0.1` → `v0.2` plan
-- **[Illustrated Wiki](wiki/Home.md)** — 8 deep-dive pages covering Quickstart, UKS, MCP, Hardware, Meridian, and Security
+- **[Illustrated Wiki](wiki/Home.md)** — 9 deep-dive pages covering Quickstart, Periodic Audit Cycle, UKS, MCP, Hardware, Meridian, and Security
 - **[MCP Client Snippets](configs/mcp-clients/)** — drop-in JSON configs for Claude Code, Cursor, Windsurf, Antigravity & Claude Desktop
 - **[Changelog](CHANGELOG.md)** & **[Security Policy](SECURITY.md)**
-
-![Sixth-Law DLP & Loopback Sovereignty](docs/assets/security_dlp_noir.png)
 
 ---
 

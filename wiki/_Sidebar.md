@@ -2,6 +2,7 @@
 
 - **[Home](Home)**
 - **[60-Second Quickstart](60-Second-Quickstart)**
+- **[Periodic Audit Cycle](Periodic-Audit-Cycle)**
 - **[Architecture & Design](Architecture-and-Design)**
 - **[UKS & Compounding Memory](UKS-and-Compounding-Memory)**
 - **[MCP Server Integration](MCP-Server-Integration)**

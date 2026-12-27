@@ -120,7 +120,21 @@ $$\text{Priority} = \frac{\text{Impact} \times \text{Force Multiplier} \times \t
 
 ---
 
-## 5. Privacy & Safety Guarantees
+## 5. The Periodic Audit Cycle: Begin → Complete Milestones → Audit → Repeat Until Complete
+
+Shipping clean software across multiple repositories isn't a one-way line — it is a **closed verification loop**:
+
+1. **Begin (Baseline):** Run `foliobridge init`, `foliobridge probe --markdown`, and a **Mode 1 Full Agnostic Audit** ([AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md)) so you start from real measurements instead of guesses.
+2. **Complete Milestones:** Work at most `WIP <= 3` active tracks and attach verifiable exit evidence (commit SHA or test run) to every completed task.
+3. **Audit (Periodic Gate):** After every milestone — or whenever a major refactor lands — run a read-only audit:
+   - Use **Mode 1** for an unbiased full-repo health check.
+   - Use **Mode 2** to factor raw findings against a specific launch goal (splitting **Goal-Critical Path** blockers from **General Hygiene**).
+   - Use **Mode 3 (`3A`/`3B`)** for a fast, exhaustive line-by-line check on one module or PR plus its 1-hop boundary.
+4. **Repeat Until Complete:** Turn confirmed blockers into focused Kanban tasks, lock verified gates into UKS, record hard-won lessons in `foliobridge memory --add`, extract novel ideas (`NOV-*`) into an R&D Continuity Register, and run the next loop until the audit verdict is **`GO`**.
+
+---
+
+## 6. Privacy & Safety Guarantees
 
 - **Zero Telemetry:** FolioBridge never phones home.
 - **Sixth-Law DLP Guard:** Automatically blocks pasting private keys, API tokens (`ghp_`, `github_pat_`, `sk-`, `AKIA`, JWTs), or raw OS user home paths into tasks, lessons, or exported reports.

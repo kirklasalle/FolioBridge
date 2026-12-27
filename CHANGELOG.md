@@ -15,3 +15,4 @@ All notable changes to **FolioBridge** are documented in this file.
 - Neutralized **Meridian** Executive PM Conductor & Specialist Council personas (`foliobridge.council`).
 - 5-project synthetic demo portfolio (`demos/sample_portfolio/`) and unified CLI (`foliobridge demo`, `init`, `status`, `tasks`, `memory`, `probe`).
 - Automated test suite including strict public-hygiene zero-leak verification (`tests/`).
+- First-class **Periodic Audit Cycle** documentation (*Begin → Complete Milestones → Audit → Repeat Until Complete*): workspace-agnostic 3-Mode Audit Protocol (`docs/AUDIT_PROTOCOL.md`), dedicated Wiki page (`wiki/Periodic-Audit-Cycle.md`), Film Noir Audit Cycle illustration, and closed-loop integration across README, PRD, User Guide, and Developer Guide.
