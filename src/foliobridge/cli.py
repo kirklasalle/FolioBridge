@@ -1,4 +1,4 @@
-"""Unified FolioBridge command-line interface (Milestone 1)."""
+"""Unified FolioBridge command-line interface."""
 
 from __future__ import annotations
 
@@ -8,9 +8,19 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .config import load_workspace_config
+from .config import COUNCIL_AGENTS, load_workspace_config
+from .engines import VALID_MODES, engine_status, meridian_chat
 from .hw_probe.cli import collect_hardware_profile, render_markdown
-from .memory import export_training_jsonl, memory_stats, record_lesson, search_lessons
+from .mcp_server import FolioBridgeMCPServer
+from .memory import (
+    export_training_jsonl,
+    list_pending_lessons,
+    memory_stats,
+    record_lesson,
+    resolve_pending_lesson,
+    search_lessons,
+)
+from .preflight import run_workspace_preflight
 from .priority import rank_portfolio_projects
 from .scanner import init_demo_workspace, init_workspace
 from .tasks import create_task, list_tasks
@@ -35,41 +45,62 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Path to a FolioBridge workspace data dir (or project root containing .foliobridge)",
     )
+    ws_parent = argparse.ArgumentParser(add_help=False)
+    ws_parent.add_argument(
+        "--workspace",
+        dest="sub_workspace",
+        default=None,
+        help="Path to a FolioBridge workspace data dir (or project root containing .foliobridge)",
+    )
+
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_demo = sub.add_parser("demo", help="Initialize the 5-project synthetic demo portfolio (< 2s)")
     p_demo.add_argument("--dir", default=None, help="Target demo workspace directory (default: ./.foliobridge-demo)")
     p_demo.add_argument("--force", action="store_true", help="Reset existing demo directory cleanly")
 
-    p_init = sub.add_parser("init", help="Auto-discover repositories in a folder and initialize FolioBridge")
+    p_init = sub.add_parser(
+        "init", parents=[ws_parent], help="Auto-discover repositories in a folder and initialize FolioBridge"
+    )
     p_init.add_argument("projects_dir", help="Root directory containing your repositories")
     p_init.add_argument("--name", default=None, help="Display name for this portfolio workspace")
     p_init.add_argument("--operator", default="Operator", help="Operator display name")
     p_init.add_argument("--wip-limit", type=int, default=3, help="Max concurrent in_progress tasks (default: 3)")
 
-    sub.add_parser("status", help="Show portfolio metrics, WIP focus status, memory stats, and hardware tier")
+    sub.add_parser(
+        "status", parents=[ws_parent], help="Show portfolio metrics, WIP focus status, memory stats, and hardware tier"
+    )
 
-    p_tasks = sub.add_parser("tasks", help="List or add WIP-guarded portfolio tasks")
+    p_tasks = sub.add_parser("tasks", parents=[ws_parent], help="List or add WIP-guarded portfolio tasks")
     p_tasks.add_argument("--status", default=None)
     p_tasks.add_argument("--project", default=None)
     p_tasks.add_argument("--add", default=None, help="Create a new task with this title")
     p_tasks.add_argument("--quadrant", default="do_now")
 
-    p_mem = sub.add_parser("memory", help="Inspect, search, record, or export Playbook Memory")
+    p_mem = sub.add_parser(
+        "memory", parents=[ws_parent], help="Inspect, search, record, review, or export Playbook Memory"
+    )
     p_mem.add_argument("--add", default=None, help="Record a DLP-checked PM lesson")
     p_mem.add_argument("--search", default=None, help="Search lessons via SQLite FTS5 BM25")
     p_mem.add_argument("--project", default="")
     p_mem.add_argument("--category", default="prosperity")
+    p_mem.add_argument("--pending", action="store_true", help="List quarantined MCP lessons awaiting review")
+    p_mem.add_argument("--approve", type=int, default=None, help="Approve a quarantined lesson ID")
+    p_mem.add_argument("--reject", type=int, default=None, help="Reject and delete a quarantined lesson ID")
     p_mem.add_argument("--export", action="store_true", help="Export ChatML JSONL for LoRA training")
 
     p_probe = sub.add_parser("probe", help="Run cross-platform hardware silicon & local LLM tier probe")
     p_probe.add_argument("--markdown", action="store_true", help="Print Markdown hardware report")
 
-    p_pri = sub.add_parser("priority", help="Rank portfolio projects using 5-factor scoring + UKS critical path")
+    p_pri = sub.add_parser(
+        "priority", parents=[ws_parent], help="Rank portfolio projects using 5-factor scoring + UKS critical path"
+    )
     p_pri.add_argument("--tier", default="all", choices=["all", "priority", "core", "rd", "merged"])
     p_pri.add_argument("--project", default=None, help="Show full breakdown and prompt for a single project")
 
-    p_uks = sub.add_parser("uks", help="Query Zero-VRAM UKS knowledge graph, inherited gates, and proposals")
+    p_uks = sub.add_parser(
+        "uks", parents=[ws_parent], help="Query Zero-VRAM UKS knowledge graph, inherited gates, and proposals"
+    )
     uks_sub = p_uks.add_subparsers(dest="uks_cmd", required=True)
     uks_sub.add_parser("stats", help="Show UKS node, edge, and pending proposal counts")
     p_uq = uks_sub.add_parser("query", help="Traverse UKS graph up to 3 hops from a node")
@@ -91,12 +122,39 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ur = uks_sub.add_parser("reject", help="Reject a pending UKS proposal")
     p_ur.add_argument("proposal_id", type=int)
 
+    p_mer = sub.add_parser(
+        "meridian", parents=[ws_parent], help="Consult Meridian or a council agent via the 4-tier AI router"
+    )
+    p_mer.add_argument("message", nargs="+")
+    p_mer.add_argument("--agent", default="meridian", choices=list(COUNCIL_AGENTS))
+    p_mer.add_argument("--mode", default="auto", choices=list(VALID_MODES))
+    p_mer.add_argument("--model", default=None)
+    p_mer.add_argument("--project", default=None)
+    p_mer.add_argument("--save-briefing", action="store_true")
+
+    sub.add_parser(
+        "engines",
+        parents=[ws_parent],
+        help="Show live status across Grounded, llama.cpp, Ollama, and BYOK Remote AI tiers",
+    )
+
+    p_pre = sub.add_parser(
+        "preflight", parents=[ws_parent], help="Run deterministic workspace preflight, DLP, and UKS gate checks"
+    )
+    p_pre.add_argument("--project", default=None)
+
+    sub.add_parser(
+        "mcp", parents=[ws_parent], help="Run native MCP 2025-11-25 JSON-RPC 2.0 stdio server (12 tools)"
+    )
+
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    ws_arg = getattr(args, "sub_workspace", None) or args.workspace
 
     try:
         if args.cmd == "demo":
@@ -107,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "init":
             root = Path(args.projects_dir)
-            explicit_ws = Path(args.workspace) if args.workspace else None
+            explicit_ws = Path(ws_arg) if ws_arg else None
             res = init_workspace(
                 root,
                 data_dir=explicit_ws,
@@ -126,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(profile, indent=2))
             return 0
 
-        cfg = load_workspace_config(args.workspace)
+        cfg = load_workspace_config(ws_arg)
 
         if args.cmd == "status":
             snap = {}
@@ -203,6 +261,31 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(resolve_proposal(cfg.db_path, args.proposal_id, approve=False), indent=2))
                 return 0
 
+        if args.cmd == "meridian":
+            res = meridian_chat(
+                cfg,
+                " ".join(args.message),
+                agent=args.agent,
+                mode=args.mode,
+                model=args.model,
+                project=args.project,
+                save_briefing=args.save_briefing,
+            )
+            print(json.dumps(res, indent=2))
+            return 0
+
+        if args.cmd == "engines":
+            print(json.dumps(engine_status(cfg), indent=2))
+            return 0
+
+        if args.cmd == "preflight":
+            res = run_workspace_preflight(cfg, project=args.project)
+            print(json.dumps(res, indent=2))
+            return 0 if res["ok"] else 1
+
+        if args.cmd == "mcp":
+            return FolioBridgeMCPServer(cfg).serve_stdio()
+
         if args.cmd == "tasks":
             if args.add:
                 res = create_task(
@@ -238,6 +321,15 @@ def main(argv: list[str] | None = None) -> int:
                     category=args.category,
                 )
                 print(json.dumps(res, indent=2))
+                return 0
+            if args.pending:
+                print(json.dumps({"pending_lessons": list_pending_lessons(cfg.db_path)}, indent=2))
+                return 0
+            if args.approve is not None:
+                print(json.dumps(resolve_pending_lesson(cfg.db_path, args.approve, approve=True), indent=2))
+                return 0
+            if args.reject is not None:
+                print(json.dumps(resolve_pending_lesson(cfg.db_path, args.reject, approve=False), indent=2))
                 return 0
             if args.search is not None:
                 hits = search_lessons(cfg.db_path, args.search, project=args.project or None)

@@ -295,11 +295,12 @@ def record_briefing(
 
 
 def memory_stats(db_path: Path) -> dict[str, Any]:
-    """Return lesson counts, recent lessons, and LoRA dataset readiness metrics."""
+    """Return lesson counts, quarantine queue count, recent lessons, and LoRA readiness."""
     init_memory_db(db_path)
     with _DB_LOCK:
         with _connect(db_path) as conn:
             lesson_count = int(conn.execute("SELECT COUNT(*) FROM lessons WHERE approved = 1").fetchone()[0])
+            pending_count = int(conn.execute("SELECT COUNT(*) FROM lessons WHERE approved = 0").fetchone()[0])
             briefing_count = int(conn.execute("SELECT COUNT(*) FROM briefings").fetchone()[0])
             recent = [
                 dict(r)
@@ -309,11 +310,46 @@ def memory_stats(db_path: Path) -> dict[str, Any]:
             ]
     return {
         "approved_lessons": lesson_count,
+        "pending_lessons": pending_count,
         "recorded_briefings": briefing_count,
         "lora_min_recommended": 50,
         "lora_ready": lesson_count >= 50,
         "recent_lessons": recent,
     }
+
+
+def list_pending_lessons(db_path: Path, *, limit: int = 50) -> list[dict[str, Any]]:
+    """Return quarantined lessons (approved=0) awaiting explicit operator review."""
+    init_memory_db(db_path)
+    capped = max(1, min(int(limit), 200))
+    with _DB_LOCK:
+        with _connect(db_path) as conn:
+            rows = conn.execute(
+                "SELECT * FROM lessons WHERE approved = 0 ORDER BY id DESC LIMIT ?",
+                (capped,),
+            ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def resolve_pending_lesson(db_path: Path, lesson_id: int, *, approve: bool) -> dict[str, Any]:
+    """Operator-only promotion (approve=True) or deletion (approve=False) of a quarantined lesson."""
+    init_memory_db(db_path)
+    with _DB_LOCK:
+        with _connect(db_path) as conn:
+            row = conn.execute("SELECT * FROM lessons WHERE id = ?", (lesson_id,)).fetchone()
+            if not row:
+                raise KeyError(f"Lesson #{lesson_id} not found")
+            if int(row["approved"]) != 0:
+                raise ValueError(f"Lesson #{lesson_id} is already approved")
+            if approve:
+                assert_dlp_clean(row["guidance"], row["prompt_context"], row["project"], row["outcome"], row["tags"])
+                conn.execute("UPDATE lessons SET approved = 1 WHERE id = ? AND approved = 0", (lesson_id,))
+                conn.commit()
+                updated = conn.execute("SELECT * FROM lessons WHERE id = ?", (lesson_id,)).fetchone()
+                return {"action": "approved", "lesson": dict(updated) if updated else dict(row)}
+            conn.execute("DELETE FROM lessons WHERE id = ? AND approved = 0", (lesson_id,))
+            conn.commit()
+            return {"action": "rejected", "lesson_id": lesson_id}
 
 
 def export_training_jsonl(db_path: Path) -> dict[str, Any]:

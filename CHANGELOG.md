@@ -2,6 +2,29 @@
 
 All notable changes to **FolioBridge** are documented in this file.
 
+## [0.1.0-alpha.3] - 2026-12-27 (Milestone 3 — 4-Tier AI Router, Preflight Gate & 12-Tool Native MCP Server + Mode 3B Audit)
+
+### Added
+- **Unified 4-Tier AI Engine Router (`foliobridge.engines`):**
+  - Tier 0 (`grounded.py`): Instant, 0 MB VRAM deterministic Meridian briefing grounded in live portfolio metrics, inherited UKS gates, and FTS5 Playbook Memory, plus confirmable non-mutating `add task:` proposal cards.
+  - Tier 1 (`llamacpp.py`): Loopback `llama-server` health/chat/SSE streaming with dynamic `.llama_api_key` auth bridge and zero-proxy bypass.
+  - Tier 2 (`ollama.py`): Loopback Ollama `/api/tags`, `/api/ps`, SSE streaming, and `check_dual_vram_conflict()` guard for `<= 6 GB` GPUs.
+  - Tier 3 (`remote.py`): BYOK OpenAI-compatible remote/cloud adapter enforcing HTTPS on public hosts and mandatory outbound Sixth-Law DLP + user-home redaction before any network call.
+- **Deterministic Workspace Preflight (`foliobridge.preflight`):** Verifies `portfolio_snapshot.json` parity, `tasks.json` + WIP Focus Guard, Sixth-Law DLP cleanliness across snapshot/tasks/briefs, UKS & Playbook Memory readiness, and project-specific monotonic UKS gates & security alerts.
+- **12-Tool Native Outbound MCP `2025-11-25` Stdio Server (`foliobridge.mcp_server`):** Pure-stdlib JSON-RPC 2.0 stdio transport exposing `folio_portfolio_summary`, `folio_get_next_prompt`, `folio_list_tasks`, `folio_propose_task`, `folio_log_exit_evidence`, `folio_run_preflight`, `folio_hardware_profile`, `uks_query_graph`, `uks_check_gates`, `uks_propose_link`, `memory_search_lessons`, and `memory_record_lesson`.
+- **CLI & Quarantine Lifecycle:** Wired `foliobridge meridian`, `engines`, `preflight`, `mcp`, plus `memory --pending/--approve/--reject` operator review commands for quarantined MCP lessons.
+
+### Hardened (Closed-Loop Mode 3B Acute Surgical Audit)
+- `SEC-M3-01`: Blocked cloud IMDS/link-local/unspecified/IPv4-mapped IPv6 SSRF targets (`169.254.169.254`, `fe80::`, `0.0.0.0`) and installed `_NoRedirectHandler` on all HTTP openers to prevent HTTP 3xx HTTPS downgrade or SSRF pivot.
+- `SEC-M3-02`: Removed `auto_approve` bypass from MCP `memory_record_lesson` so external agents always write into quarantine (`approved = 0`) pending explicit operator approval.
+- `SEC-M3-03`: Added strict JSON-RPC parameter validation in `mcp_server.py` (rejecting non-dict `arguments` with `-32602`, rejecting `bool` / out-of-range integers for `max_hops` & `limit`, and blocking `status="done"` on `folio_propose_task` so completion requires `folio_log_exit_evidence`).
+- `CORR-M3-01`: Refactored `stream_meridian_chat()` to emit incremental `token` events immediately as they arrive from live sockets rather than buffering whole responses.
+- `CORR-M3-02`: Enforced minimum evidence length and linked verified task outcomes back to `project:<key>` via `part_of` edges in UKS.
+- `CORR-M3-03`: Normalized `/models` health probe URLs when BYOK `base_url` ends with `/chat/completions`, and sanitized exception strings against API key or user-home leaks.
+- `CORR-M3-04`: Applied `redact_user_home()` on conductor system prompts, fallback reasons, and MCP error frames, and extended preflight DLP scanning to `portfolio_snapshot.json`.
+- `CORR-M3-05`: Made loopback HTTP openers lazy-initialized in `llamacpp.py` and `ollama.py` so CLI commands never eagerly initialize `ssl.SSLContext` at import time in minimal-env subprocesses.
+- `CORR-M3-06`: Enabled `--workspace` on subcommands (`foliobridge mcp --workspace <path>` as well as `foliobridge --workspace <path> mcp`) for full parity with all 5 `configs/mcp-clients/*.json` templates.
+
 ## [0.1.0-alpha.2] - 2026-12-27 (Milestone 2 — Zero-VRAM UKS Graph & 5-Factor Priority + Mode 3B Audit)
 
 ### Added

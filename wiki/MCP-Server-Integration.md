@@ -19,18 +19,19 @@ Add FolioBridge to **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**
 }
 ```
 
-## Planned v0.1 Outbound Tool Surface (11 Tools)
+## Live v0.1 Outbound Tool Surface (12 Tools)
 
 | Tool | Mode | Purpose |
 | :--- | :---: | :--- |
 | `folio_portfolio_summary` | Read | Ranked priority queue, WIP status (`n/3`), health & test totals |
 | `folio_get_next_prompt` | Read | Plain-English summary, next steps, UKS gates, and ready-to-execute prompt |
 | `folio_list_tasks` | Read | Filter Kanban tasks by status, project, or Eisenhower quadrant |
-| `folio_propose_task` | Gated | DLP + `WIP <= 3` checked task proposal awaiting operator confirmation |
-| `folio_log_exit_evidence` | Verifier | Attaches commit SHA / test counts and records UKS `caused_outcome` |
+| `folio_propose_task` | Gated | DLP + `WIP <= 3` checked task proposal (blocks `status="done"` without evidence) |
+| `folio_log_exit_evidence` | Verifier | Attaches commit SHA / test counts and records UKS `caused_outcome` + `part_of` |
 | `folio_run_preflight` | Read | Executes deterministic workspace preflight & effective UKS gates |
 | `folio_hardware_profile` | Read | Runs redacted host silicon probe + recommended local LLM tier |
 | `uks_query_graph` | Read | 1–3 hop verified UKS traversal with inherited safety gates |
 | `uks_check_gates` | Read | Effective monotonic release gates for any project |
 | `uks_propose_link` | Gated | Queues proposed UKS relation in `uks_proposals` (never direct writes) |
 | `memory_search_lessons` | Read | FTS5 BM25 retrieval across approved Playbook Memory lessons |
+| `memory_record_lesson` | Gated | DLP-checked lesson queued in quarantine (`approved=0`) until operator review |
