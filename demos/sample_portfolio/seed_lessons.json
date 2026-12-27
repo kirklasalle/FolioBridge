@@ -1,0 +1,30 @@
+[
+  {
+    "project": "Portfolio",
+    "category": "prosperity",
+    "prompt_context": "Solo-founder focus discipline",
+    "guidance": "Enforce WIP <= 3 active in_progress tracks. Finishing a 90%-complete release creates far more momentum than starting a fourth parallel track.",
+    "outcome": "Doubled weekly shipped milestones across demo portfolio."
+  },
+  {
+    "project": "Portfolio",
+    "category": "delivery",
+    "prompt_context": "Verifiable Done gates",
+    "guidance": "Require verifiable exit evidence (commit SHA, test pass count, or release artifact) before moving any task to Done.",
+    "outcome": "Eliminated unverified regressions."
+  },
+  {
+    "project": "OrbitSDK",
+    "category": "security",
+    "prompt_context": "Release readiness",
+    "guidance": "Clear open security alerts before cutting public version tags and enforce Sixth-Law DLP checks on all exported briefs and prompts.",
+    "outcome": "Zero secret or local-path leaks in public builds."
+  },
+  {
+    "project": "SynthLab",
+    "category": "hardware",
+    "prompt_context": "Local LLM sizing",
+    "guidance": "Always run the hardware silicon probe first and reserve at least 1024 MiB GPU headroom on desktop hosts before offloading local quantized models.",
+    "outcome": "Stable inference without display compositor stalls."
+  }
+]

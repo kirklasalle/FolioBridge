@@ -1,0 +1,53 @@
+[
+  {
+    "id": "atlas-v1-release",
+    "title": "Finalize AtlasAPI v1.0.0 release checklist and OpenAPI examples",
+    "project": "AtlasAPI",
+    "owner": "Builder",
+    "status": "in_progress",
+    "quadrant": "do_now",
+    "due": "2027-01-15",
+    "notes": "92/92 tests passing; polish quickstart docs and tag release."
+  },
+  {
+    "id": "orbit-security-fix",
+    "title": "Resolve 1 open dependency advisory in OrbitSDK",
+    "project": "OrbitSDK",
+    "owner": "Builder",
+    "status": "in_progress",
+    "quadrant": "do_now",
+    "due": "2027-01-10",
+    "notes": "Pin updated transitive package version and verify integration suite."
+  },
+  {
+    "id": "pulse-release-bins",
+    "title": "Automate Windows/macOS/Linux release binaries for PulseCLI",
+    "project": "PulseCLI",
+    "owner": "Builder",
+    "status": "queued",
+    "quadrant": "schedule",
+    "due": "2027-01-25",
+    "notes": "Use pinned GitHub Actions matrix build with SHA-256 checksums."
+  },
+  {
+    "id": "synthlab-ci-mock",
+    "title": "Add CPU-only mock CI tests for SynthLab prompt evaluator",
+    "project": "SynthLab",
+    "owner": "Builder",
+    "status": "queued",
+    "quadrant": "schedule",
+    "due": "2027-02-01",
+    "notes": "Keep regression suite fast and independent of GPU availability."
+  },
+  {
+    "id": "beacon-link-check",
+    "title": "Add automated anchor & link verification test to BeaconDocs",
+    "project": "BeaconDocs",
+    "owner": "Builder",
+    "status": "done",
+    "quadrant": "do_now",
+    "due": "2026-12-20",
+    "notes": "Verified across all generated HTML pages.",
+    "evidence": "4/4 link-check tests passing"
+  }
+]

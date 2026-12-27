@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "foliobridge": {
+      "command": "foliobridge",
+      "args": ["mcp", "--workspace", "/path/to/your/projects"]
+    }
+  }
+}

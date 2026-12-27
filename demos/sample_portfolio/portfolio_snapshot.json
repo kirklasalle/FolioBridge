@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "workspace_name": "FolioBridge Demo Portfolio",
+    "generated_utc": "2026-12-27T00:00:00Z",
+    "schema_version": "1.0",
+    "portfolio_stats": {
+      "active_projects": 5,
+      "total_projects": 5,
+      "total_loc": 24820,
+      "total_tests": 214,
+      "average_health": 91.2
+    }
+  },
+  "projects": {
+    "AtlasAPI": {
+      "name": "AtlasAPI",
+      "tagline": "Fast, zero-dependency REST gateway for local developer automation",
+      "cluster": "Backend & APIs",
+      "status": "Release-Ready Candidate",
+      "primary_language": "Python",
+      "loc": 8420,
+      "code_files": 42,
+      "tests": 92,
+      "security_alerts": 0,
+      "git_tracked": true,
+      "git_commits": 148,
+      "has_readme": true,
+      "has_ci": true,
+      "has_speckit": true,
+      "scores": { "pm_health": 96, "market_readiness": 95 },
+      "summary": "Core REST gateway powering local developer tools with 92 passing tests and zero security alerts.",
+      "pm_recommendations": [
+        "Tag v1.0.0 release candidate and publish OpenAPI quickstart examples.",
+        "Add load-test benchmark report to the release notes."
+      ]
+    },
+    "PulseCLI": {
+      "name": "PulseCLI",
+      "tagline": "Cross-platform terminal telemetry monitor for CPU, GPU, and disk budgets",
+      "cluster": "Developer Tools",
+      "status": "Active Beta",
+      "primary_language": "Rust",
+      "loc": 5190,
+      "code_files": 26,
+      "tests": 58,
+      "security_alerts": 0,
+      "git_tracked": true,
+      "git_commits": 89,
+      "has_readme": true,
+      "has_ci": true,
+      "has_speckit": false,
+      "scores": { "pm_health": 93, "market_readiness": 92 },
+      "summary": "Lightweight CLI hardware monitor targeting Windows, macOS, and Linux builders.",
+      "pm_recommendations": [
+        "Publish prebuilt release binaries for Windows, macOS, and Linux via GitHub Actions.",
+        "Add JSON output mode for easy CI pipeline scripting."
+      ]
+    },
+    "OrbitSDK": {
+      "name": "OrbitSDK",
+      "tagline": "Typed client library and plugin bridge for local AI coding agents",
+      "cluster": "SDK & Ecosystem",
+      "status": "Active Development",
+      "primary_language": "TypeScript",
+      "loc": 6120,
+      "code_files": 34,
+      "tests": 46,
+      "security_alerts": 1,
+      "git_tracked": true,
+      "git_commits": 64,
+      "has_readme": true,
+      "has_ci": true,
+      "has_speckit": true,
+      "scores": { "pm_health": 89, "market_readiness": 88 },
+      "summary": "Developer SDK connecting local IDE agents to structured portfolio tools.",
+      "pm_recommendations": [
+        "Resolve the 1 open dependency advisory before cutting v0.5.0.",
+        "Expand integration tests covering retry backoff and timeout handling."
+      ]
+    },
+    "SynthLab": {
+      "name": "SynthLab",
+      "tagline": "Experimental compact-model distillation and prompt evaluation sandbox",
+      "cluster": "AI R&D",
+      "status": "R&D Prototype",
+      "primary_language": "Python",
+      "loc": 3240,
+      "code_files": 19,
+      "tests": 14,
+      "security_alerts": 0,
+      "git_tracked": true,
+      "git_commits": 37,
+      "has_readme": true,
+      "has_ci": false,
+      "has_speckit": false,
+      "scores": { "pm_health": 86, "market_readiness": 78 },
+      "summary": "Local evaluation harness comparing quantized 1.5B-7B models on domain prompts.",
+      "pm_recommendations": [
+        "Add CI smoke tests using deterministic mock fixtures so evaluations run without a GPU.",
+        "Document reproducible quantization settings for 4 GB and 8 GB GPUs."
+      ]
+    },
+    "BeaconDocs": {
+      "name": "BeaconDocs",
+      "tagline": "Static documentation generator producing zero-CDN printable project portals",
+      "cluster": "Docs & Web",
+      "status": "Active Development",
+      "primary_language": "HTML",
+      "loc": 1850,
+      "code_files": 12,
+      "tests": 4,
+      "security_alerts": 0,
+      "git_tracked": true,
+      "git_commits": 25,
+      "has_readme": true,
+      "has_ci": true,
+      "has_speckit": false,
+      "scores": { "pm_health": 92, "market_readiness": 85 },
+      "summary": "Minimalist static portal builder for clean offline project documentation.",
+      "pm_recommendations": [
+        "Add link-checker test coverage to prevent broken internal anchors.",
+        "Ship dark and print-friendly CSS theme presets."
+      ]
+    }
+  }
+}

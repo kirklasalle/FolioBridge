@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new FolioBridge capability, UKS edge type, or MCP tool
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & Use Case
+      description: What multi-repo PM or agent workflow does this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the CLI, UI, UKS, or MCP behavior (note our 0-pip-dep core rule).
+    validations:
+      required: true

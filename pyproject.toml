@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foliobridge"
+version = "0.1.0"
+description = "Local-first AI Project Manager & Portfolio Control Center — Zero-VRAM UKS graph memory, WIP-guarded Kanban, MCP server, and plain-English prompt reports (0 pip deps)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Kirk LaSalle" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = [
+    "project-management",
+    "local-first",
+    "ai-agents",
+    "mcp",
+    "knowledge-graph",
+    "kanban",
+    "multi-repo",
+    "llama-cpp",
+    "ollama",
+    "sqlite-fts5",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/kirklasalle/foliobridge"
+Repository = "https://github.com/kirklasalle/foliobridge"
+Issues = "https://github.com/kirklasalle/foliobridge/issues"
+
+[project.scripts]
+foliobridge = "foliobridge.cli:main"
+fb = "foliobridge.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101", "S603", "S607", "S310"]

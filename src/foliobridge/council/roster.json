@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "conductor": "meridian",
+  "agents": {
+    "meridian": {
+      "name": "Meridian",
+      "role": "Executive PM Conductor & Prosperity Strategist",
+      "files": ["meridian/IDENTITY.md", "meridian/SOUL.md", "meridian/CONSTITUTION.md"]
+    },
+    "ariadne": {
+      "name": "Ariadne",
+      "role": "Chief Archivist & Portfolio Knowledge Steward",
+      "files": ["ariadne/IDENTITY.md", "ariadne/SOUL.md"]
+    },
+    "mercury": {
+      "name": "Mercury",
+      "role": "Strategic Researcher & Market Leverage Scout",
+      "files": ["mercury/IDENTITY.md", "mercury/SOUL.md"]
+    },
+    "athena": {
+      "name": "Athena",
+      "role": "Security Sentinel & Governance Auditor",
+      "files": ["athena/IDENTITY.md", "athena/SOUL.md"]
+    }
+  }
+}

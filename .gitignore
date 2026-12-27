@@ -1,0 +1,31 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local private workspace data (NEVER commit user data or secrets)
+.foliobridge/
+.foliobridge-demo/
+runtime/
+logs/
+*.db
+*.db-wal
+*.db-shm
+.llama_api_key
+remote_llm.json
+.env
+.env.*
+
+# Editor & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+_site/
