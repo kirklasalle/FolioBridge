@@ -14,6 +14,7 @@ from .config import WorkspaceConfig, get_demo_fixture_dir
 from .dlp import check_dlp
 from .memory import init_memory_db, record_lesson
 from .tasks import list_tasks
+from .uks import sync_workspace_to_uks, uks_stats, upsert_edge
 
 SKIP_DIR_NAMES: frozenset[str] = frozenset(
     {
@@ -353,6 +354,8 @@ def init_workspace(
     if not cfg.tasks_path.exists():
         cfg.tasks_path.write_text("[]\n", encoding="utf-8")
     init_memory_db(cfg.db_path)
+    t_now = list_tasks(cfg.tasks_path, wip_limit=cfg.wip_limit)["tasks"]
+    uks_summary = sync_workspace_to_uks(cfg.db_path, snapshot=snapshot, tasks=t_now)
     cfg.save()
 
     return {
@@ -363,6 +366,7 @@ def init_workspace(
         "total_tests": total_tests,
         "average_health": avg_health,
         "speckit_projects": [k for k, v in projects_map.items() if v.get("has_speckit")],
+        "uks": {"nodes": uks_summary["nodes"], "edges": uks_summary["edges"]},
     }
 
 
@@ -416,6 +420,22 @@ def init_demo_workspace(dest_dir: Path | None = None, *, force: bool = False) ->
     cfg.save()
     snap = json.loads(cfg.snapshot_path.read_text(encoding="utf-8"))
     t_summary = list_tasks(cfg.tasks_path, wip_limit=cfg.wip_limit)
+    sync_workspace_to_uks(cfg.db_path, snapshot=snap, tasks=t_summary["tasks"])
+    # Seed realistic cross-project dependency links so Force Multiplier scoring works out of the box
+    for src, tgt, ev in (
+        ("project:OrbitSDK", "project:AtlasAPI", "OrbitSDK consumes AtlasAPI local REST contracts"),
+        ("project:BeaconDocs", "project:AtlasAPI", "BeaconDocs reads AtlasAPI snapshot metadata"),
+        ("project:PulseCLI", "project:OrbitSDK", "PulseCLI reports telemetry via OrbitSDK plugin hooks"),
+    ):
+        upsert_edge(
+            cfg.db_path,
+            source_id=src,
+            target_id=tgt,
+            relation="depends_on",
+            evidence=ev,
+            source="verifier:demo",
+        )
+    final_uks = uks_stats(cfg.db_path)
     return {
         "ok": True,
         "demo_mode": True,
@@ -424,4 +444,5 @@ def init_demo_workspace(dest_dir: Path | None = None, *, force: bool = False) ->
         "tasks": t_summary["metrics"]["total"],
         "wip": f"{t_summary['metrics']['wip_count']}/{t_summary['metrics']['wip_limit']}",
         "lessons_seeded": seeded,
+        "uks": {"nodes": final_uks["nodes"], "edges": final_uks["edges"]},
     }

@@ -11,8 +11,17 @@ from . import __version__
 from .config import load_workspace_config
 from .hw_probe.cli import collect_hardware_profile, render_markdown
 from .memory import export_training_jsonl, memory_stats, record_lesson, search_lessons
+from .priority import rank_portfolio_projects
 from .scanner import init_demo_workspace, init_workspace
 from .tasks import create_task, list_tasks
+from .uks import (
+    effective_gates,
+    list_proposals,
+    propose_link,
+    query_graph,
+    resolve_proposal,
+    uks_stats,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -55,6 +64,32 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_probe = sub.add_parser("probe", help="Run cross-platform hardware silicon & local LLM tier probe")
     p_probe.add_argument("--markdown", action="store_true", help="Print Markdown hardware report")
+
+    p_pri = sub.add_parser("priority", help="Rank portfolio projects using 5-factor scoring + UKS critical path")
+    p_pri.add_argument("--tier", default="all", choices=["all", "priority", "core", "rd", "merged"])
+    p_pri.add_argument("--project", default=None, help="Show full breakdown and prompt for a single project")
+
+    p_uks = sub.add_parser("uks", help="Query Zero-VRAM UKS knowledge graph, inherited gates, and proposals")
+    uks_sub = p_uks.add_subparsers(dest="uks_cmd", required=True)
+    uks_sub.add_parser("stats", help="Show UKS node, edge, and pending proposal counts")
+    p_uq = uks_sub.add_parser("query", help="Traverse UKS graph up to 3 hops from a node")
+    p_uq.add_argument("node_id")
+    p_uq.add_argument("--hops", type=int, default=2)
+    p_uq.add_argument("--relation", default=None)
+    p_ug = uks_sub.add_parser("gates", help="Show effective inherited monotonic release gates for a project")
+    p_ug.add_argument("project")
+    p_up = uks_sub.add_parser("propose", help="Submit a quarantined UKS edge proposal (anti-poisoning)")
+    p_up.add_argument("source_id")
+    p_up.add_argument("relation")
+    p_up.add_argument("target_id")
+    p_up.add_argument("--by", default="meridian")
+    p_up.add_argument("--rationale", default="")
+    p_ul = uks_sub.add_parser("proposals", help="List UKS proposals")
+    p_ul.add_argument("--status", default="pending", choices=["pending", "approved", "rejected", "all"])
+    p_ua = uks_sub.add_parser("approve", help="Approve and promote a pending UKS proposal")
+    p_ua.add_argument("proposal_id", type=int)
+    p_ur = uks_sub.add_parser("reject", help="Reject a pending UKS proposal")
+    p_ur.add_argument("proposal_id", type=int)
 
     return parser
 
@@ -99,6 +134,7 @@ def main(argv: list[str] | None = None) -> int:
                 snap = json.loads(cfg.snapshot_path.read_text(encoding="utf-8-sig"))
             t_res = list_tasks(cfg.tasks_path, wip_limit=cfg.wip_limit, default_owner=cfg.operator_name)
             m_res = memory_stats(cfg.db_path)
+            u_res = uks_stats(cfg.db_path)
             out = {
                 "workspace": cfg.to_dict(),
                 "portfolio_stats": (snap.get("metadata") or {}).get("portfolio_stats", {}),
@@ -108,9 +144,64 @@ def main(argv: list[str] | None = None) -> int:
                     "recorded_briefings": m_res["recorded_briefings"],
                     "lora_ready": m_res["lora_ready"],
                 },
+                "uks": {
+                    "nodes": u_res["nodes"],
+                    "edges": u_res["edges"],
+                    "pending_proposals": u_res["pending_proposals"],
+                },
             }
             print(json.dumps(out, indent=2))
             return 0
+
+        if args.cmd == "priority":
+            snap = {}
+            if cfg.snapshot_path.is_file():
+                snap = json.loads(cfg.snapshot_path.read_text(encoding="utf-8-sig"))
+            ranked = rank_portfolio_projects(snap, db_path=cfg.db_path, weights=cfg.priority_weights)
+            if args.project:
+                target = args.project.strip().lower()
+                ranked = [r for r in ranked if r["key"].lower() == target or r["name"].lower() == target]
+            elif args.tier != "all":
+                ranked = [r for r in ranked if r["tier"] == args.tier]
+            print(json.dumps({"count": len(ranked), "projects": ranked}, indent=2))
+            return 0
+
+        if args.cmd == "uks":
+            if args.uks_cmd == "stats":
+                print(json.dumps(uks_stats(cfg.db_path), indent=2))
+                return 0
+            if args.uks_cmd == "query":
+                print(
+                    json.dumps(
+                        query_graph(cfg.db_path, args.node_id, max_hops=args.hops, relation=args.relation),
+                        indent=2,
+                    )
+                )
+                return 0
+            if args.uks_cmd == "gates":
+                nid = args.project if ":" in args.project else f"project:{args.project}"
+                print(json.dumps(effective_gates(cfg.db_path, nid), indent=2))
+                return 0
+            if args.uks_cmd == "propose":
+                res = propose_link(
+                    cfg.db_path,
+                    proposed_by=args.by,
+                    source_id=args.source_id,
+                    target_id=args.target_id,
+                    relation=args.relation,
+                    rationale=args.rationale,
+                )
+                print(json.dumps(res, indent=2))
+                return 0
+            if args.uks_cmd == "proposals":
+                print(json.dumps({"proposals": list_proposals(cfg.db_path, status=args.status)}, indent=2))
+                return 0
+            if args.uks_cmd == "approve":
+                print(json.dumps(resolve_proposal(cfg.db_path, args.proposal_id, approve=True), indent=2))
+                return 0
+            if args.uks_cmd == "reject":
+                print(json.dumps(resolve_proposal(cfg.db_path, args.proposal_id, approve=False), indent=2))
+                return 0
 
         if args.cmd == "tasks":
             if args.add:

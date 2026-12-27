@@ -6,7 +6,7 @@
   <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-10b981?style=flat-square"></a>
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/pip%20deps-0-6366f1?style=flat-square">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-334155?style=flat-square">
-  <img alt="v0.1.0-alpha.1" src="https://img.shields.io/badge/status-v0.1.0--alpha.1-f59e0b?style=flat-square">
+  <img alt="v0.1.0-alpha.2" src="https://img.shields.io/badge/status-v0.1.0--alpha.2-f59e0b?style=flat-square">
 </p>
 
 # FolioBridge
@@ -89,8 +89,8 @@ If you want the `foliobridge` / `fb` command directly on your `PATH`, install it
 
 This is an active indie build — here's what works today and what's landing next:
 
-- [x] **M1 (`v0.1.0-alpha.1` — live now):** Zero-dep Python core (`config`, `dlp`, `tasks`, `memory`, `hw_probe`, `scanner`), 5-repo demo, `init`/`status`/`tasks`/`memory`/`probe` CLI, Meridian persona files, 3-OS CI, and strict zero-leak tests.
-- [ ] **M2:** Zero-VRAM SQLite **UKS** graph (`uks_nodes`, `uks_edges`, `uks_proposals`) + transparent 5-factor priority scoring.
+- [x] **M1 (`v0.1.0-alpha.1`):** Zero-dep Python core (`config`, `dlp`, `tasks`, `memory`, `hw_probe`, `scanner`), 5-repo demo, `init`/`status`/`tasks`/`memory`/`probe` CLI, Meridian persona files, 3-OS CI, and strict zero-leak tests.
+- [x] **M2 (`v0.1.0-alpha.2` — live now):** Zero-VRAM SQLite **UKS** graph (`uks_nodes`, `uks_edges`, `uks_proposals`, monotonic `requires_gate`, anti-poisoning write gate), transparent 5-factor priority + critical-path scorer (`foliobridge uks` & `foliobridge priority`), and Mode 3B Acute Audit pass.
 - [ ] **M3:** 4-way AI router (instant local Grounded mode, `llama.cpp`, Ollama, BYOK remote) + 11-tool native **MCP** stdio server.
 - [ ] **M4:** Zero-CDN local web UI (Control Center + Executive Overview + 1-click printable HTML Project Report with copyable prompts for every repo).
 - [ ] **M5:** 20-second pitch video, live GitHub Pages demo, and `v0.1.0` public release.

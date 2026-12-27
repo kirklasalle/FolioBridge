@@ -30,8 +30,8 @@ FolioBridge enforces five hard engineering constraints across all modules:
 | `hw_probe/` | Hardened cross-platform silicon & compute-tier profiler + `recommend_local_llm_tier()` | M1 ✅ |
 | `council/` | Neutralized Meridian Conductor & Ariadne/Mercury/Athena specialist persona specs | M1 ✅ |
 | `cli.py` | Unified `foliobridge` / `fb` CLI entrypoint | M1 ✅ |
-| `uks.py` | Zero-VRAM Universal Knowledge Store graph (6 node types, 8 edge types, monotonic `requires_gate`) | M2 🚧 |
-| `priority.py` | 5-factor priority engine integrating UKS critical-path force multipliers | M2 🚧 |
+| `uks.py` | Zero-VRAM Universal Knowledge Store graph (6 node types, 8 edge types, monotonic `requires_gate`) | M2 ✅ |
+| `priority.py` | 5-factor priority engine integrating UKS critical-path force multipliers | M2 ✅ |
 | `engines/` | 4-tier AI router (`grounded`, `llamacpp`, `ollama`, DLP-scrubbed `remote`) | M3 🚧 |
 | `mcp_server.py` | Native Outbound MCP `2025-11-25` JSON-RPC 2.0 stdio server (11 tools) | M3 🚧 |
 | `server.py` + `ui/` | Hardened loopback HTTP/SSE server + Zero-CDN Dual-Surface UI (`/` + `/overview/`) | M4 🚧 |

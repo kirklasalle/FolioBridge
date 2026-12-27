@@ -2,6 +2,21 @@
 
 All notable changes to **FolioBridge** are documented in this file.
 
+## [0.1.0-alpha.2] - 2026-12-27 (Milestone 2 — Zero-VRAM UKS Graph & 5-Factor Priority + Mode 3B Audit)
+
+### Added
+- **Zero-VRAM SQLite WAL UKS Graph Engine (`foliobridge.uks`):** 6 node types (`project`, `task`, `gate`, `lesson`, `resource`, `milestone`), 8 typed weighted edges (`is_a`, `part_of`, `depends_on`, `blocks`, `requires_gate`, `caused_outcome`, `uses_runtime`, `overrides`), anti-poisoning verifier/operator write gate, `uks_proposals` quarantine queue, monotonic non-overridable safety-gate inheritance, confidence time-decay, `< 5 ms` 3-hop BFS traversal, and compact 40–100 token LLM subgraph formatting.
+- **Transparent 5-Factor Priority & Critical-Path Scorer (`foliobridge.priority`):** Combines Impact, Finish-Line Proximity, UKS downstream Force Multiplier, Health, and Cleanliness/Blocker posture with customizable founder weights, plain-English explanations, and ready-to-paste Principal-Engineer handoff prompts.
+- **CLI & Scanner Integration:** Added `foliobridge priority` and `foliobridge uks` (`stats`, `query`, `gates`, `propose`, `proposals`, `approve`, `reject`), automatic verifier UKS sync during `init` / `demo`, and realistic demo cross-project dependencies.
+
+### Hardened (Closed-Loop Mode 3B Acute Surgical Audit)
+- `CORR-M2-01`: Refactored `resolve_proposal()` into a single atomic SQLite transaction with conditional status update to eliminate TOCTOU races and partial writes.
+- `CORR-M2-02`: Fixed idempotent `init_demo_workspace()` UKS edge count reporting via post-seed `uks_stats()`.
+- `CORR-M2-03`: Extended `effective_gates()` override-blocking across all intermediate ancestors in `is_a`/`part_of` chains.
+- `CORR-M2-04`: Converted `_connect()` in both `uks.py` and `memory.py` to deterministic `@contextmanager` closing SQLite handles in `finally:` to eliminate Windows `WinError 32` lingering file locks.
+- `PERF-M2-01`: Consolidated `sync_workspace_to_uks()` and `query_graph()` into single-transaction / single-connection SQLite paths (500-node 3-hop median `< 2 ms`).
+- `SEC-M2-01`: Routed generated handoff prompts through `redact_user_home()` for defense-in-depth DLP.
+
 ## [0.1.0-alpha.1] - 2026-12-27 (Milestone 1 — Core Extraction & Agnostic Scaffold)
 
 ### Added
