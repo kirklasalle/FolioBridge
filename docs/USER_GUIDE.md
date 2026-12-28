@@ -92,6 +92,21 @@ foliobridge memory --search "security tags"
 foliobridge memory --export
 ```
 
+### Launch the Zero-CDN Dual-Surface Web UI & Printable HTML Report
+
+```bash
+# Start the local loopback Control Center (http://127.0.0.1:8765/) and open your browser
+foliobridge serve --open
+
+# Or open straight to the Executive Overview (/overview/)
+foliobridge serve --open --overview
+
+# Export a self-contained, printable HTML Project Report & Status (Priority Projects on top + copyable prompts)
+foliobridge report --out FolioBridge_Project_Report.html
+```
+
+Prefer an interactive terminal menu? Run **`scripts/foliobridge-menu.bat`** (Windows) or **`scripts/foliobridge-menu.sh`** (macOS/Linux) to run preflight checks, inspect all 4 AI engines, open `/` or `/overview/`, or export an HTML report in one keypress.
+
 ### Profile Your Host Silicon & Safe Local LLM Budget
 
 Before loading any local model, run the cross-platform hardware probe:

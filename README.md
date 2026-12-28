@@ -6,7 +6,7 @@
   <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-10b981?style=flat-square"></a>
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/pip%20deps-0-6366f1?style=flat-square">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-334155?style=flat-square">
-  <img alt="v0.1.0-alpha.3" src="https://img.shields.io/badge/status-v0.1.0--alpha.3-f59e0b?style=flat-square">
+  <img alt="v0.1.0-alpha.4" src="https://img.shields.io/badge/status-v0.1.0--alpha.4-f59e0b?style=flat-square">
 </p>
 
 # FolioBridge
@@ -53,7 +53,9 @@ PYTHONPATH=src python -m foliobridge tasks
 PYTHONPATH=src python -m foliobridge memory --search "WIP"
 PYTHONPATH=src python -m foliobridge meridian "What should I finish first?" --mode grounded
 PYTHONPATH=src python -m foliobridge preflight
-PYTHONPATH=src python -m foliobridge probe --markdown
+PYTHONPATH=src python -m foliobridge serve --open
+# Or generate a standalone printable HTML Project Report & Status:
+PYTHONPATH=src python -m foliobridge report --out FolioBridge_Project_Report.html
 ```
 
 *(On Windows PowerShell: `$env:PYTHONPATH="src"; python -B -m foliobridge demo`)*
@@ -93,8 +95,8 @@ This is an active indie build — here's what works today and what's landing nex
 
 - [x] **M1 (`v0.1.0-alpha.1`):** Zero-dep Python core (`config`, `dlp`, `tasks`, `memory`, `hw_probe`, `scanner`), 5-repo demo, `init`/`status`/`tasks`/`memory`/`probe` CLI, Meridian persona files, 3-OS CI, and strict zero-leak tests.
 - [x] **M2 (`v0.1.0-alpha.2`):** Zero-VRAM SQLite **UKS** graph (`uks_nodes`, `uks_edges`, `uks_proposals`, monotonic `requires_gate`, anti-poisoning write gate), transparent 5-factor priority + critical-path scorer (`foliobridge uks` & `foliobridge priority`), and Mode 3B Acute Audit pass.
-- [x] **M3 (`v0.1.0-alpha.3` — live now):** 4-tier AI router (instant 0-VRAM Grounded mode, `llama.cpp` keyfile bridge, Ollama + dual-VRAM guard, DLP/SSRF-hardened BYOK remote), deterministic `foliobridge preflight` gate, 12-tool native **MCP `2025-11-25`** stdio server (`foliobridge mcp`), and Mode 3B Acute Audit pass.
-- [ ] **M4:** Zero-CDN local web UI (Control Center + Executive Overview + 1-click printable HTML Project Report with copyable prompts for every repo).
+- [x] **M3 (`v0.1.0-alpha.3`):** 4-tier AI router (instant 0-VRAM Grounded mode, `llama.cpp` keyfile bridge, Ollama + dual-VRAM guard, DLP/SSRF-hardened BYOK remote), deterministic `foliobridge preflight` gate, 12-tool native **MCP `2025-11-25`** stdio server (`foliobridge mcp`), and Mode 3B Acute Audit pass.
+- [x] **M4 (`v0.1.0-alpha.4` — live now):** Zero-CDN local Dual-Surface Web UI (`/` Control Center with live Meridian SSE streaming, WIP-guarded Kanban, UKS/Memory quarantine review + `/overview/` Executive Summary & 1-click printable HTML Project Report with copyable prompts), cross-platform menu launchers (`scripts/`), and Mode 3B Acute Audit pass.
 - [ ] **M5:** 20-second pitch video, live GitHub Pages demo, and `v0.1.0` public release.
 
 ---

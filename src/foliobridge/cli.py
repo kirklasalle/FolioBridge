@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import webbrowser
 from pathlib import Path
 
 from . import __version__
@@ -22,7 +23,9 @@ from .memory import (
 )
 from .preflight import run_workspace_preflight
 from .priority import rank_portfolio_projects
+from .report import generate_project_status_report_html
 from .scanner import init_demo_workspace, init_workspace
+from .server import create_server
 from .tasks import create_task, list_tasks
 from .uks import (
     effective_gates,
@@ -146,6 +149,27 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "mcp", parents=[ws_parent], help="Run native MCP 2025-11-25 JSON-RPC 2.0 stdio server (12 tools)"
     )
+
+    p_srv = sub.add_parser(
+        "serve",
+        parents=[ws_parent],
+        help="Start hardened loopback-only Dual-Surface Web UI (/ Control Center + /overview/)",
+    )
+    p_srv.add_argument("--host", default="127.0.0.1", help="Loopback bind host (127.0.0.1, localhost, or ::1)")
+    p_srv.add_argument("--port", type=int, default=None, help="Bind port (default: workspace web_port or 8765)")
+    p_srv.add_argument(
+        "--open", dest="open_browser", action="store_true", help="Open Control Center in default browser"
+    )
+    p_srv.add_argument(
+        "--overview", action="store_true", help="When combined with --open, open /overview/ instead of /"
+    )
+
+    p_rep = sub.add_parser(
+        "report",
+        parents=[ws_parent],
+        help="Generate standalone printable Zero-CDN HTML Project Report & Status document",
+    )
+    p_rep.add_argument("--out", default=None, help="Write HTML report to file path (prints to stdout if omitted)")
 
     return parser
 
@@ -285,6 +309,36 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "mcp":
             return FolioBridgeMCPServer(cfg).serve_stdio()
+
+        if args.cmd == "report":
+            html_doc = generate_project_status_report_html(cfg)
+            if args.out:
+                out_path = Path(args.out).expanduser().resolve()
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(html_doc, encoding="utf-8")
+                print(json.dumps({"ok": True, "path": str(out_path), "bytes": len(html_doc.encode("utf-8"))}, indent=2))
+            else:
+                print(html_doc)
+            return 0
+
+        if args.cmd == "serve":
+            srv = create_server(cfg, host=args.host, port=args.port)
+            bound_host, bound_port = srv.server_address[:2]
+            url_host = f"[{bound_host}]" if ":" in str(bound_host) else str(bound_host)
+            base_url = f"http://{url_host}:{bound_port}"
+            print(f"FolioBridge Control Center : {base_url}/", flush=True)
+            print(f"FolioBridge Overview       : {base_url}/overview/", flush=True)
+            print(f"Standalone HTML Report     : {base_url}/api/report/html?download=1", flush=True)
+            print(f"Workspace                  : {cfg.workspace_name}", flush=True)
+            if args.open_browser:
+                webbrowser.open(f"{base_url}/overview/" if args.overview else f"{base_url}/")
+            try:
+                srv.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                srv.server_close()
+            return 0
 
         if args.cmd == "tasks":
             if args.add:

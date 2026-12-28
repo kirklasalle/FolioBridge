@@ -35,7 +35,8 @@ FolioBridge enforces five hard engineering constraints across all modules:
 | `engines/` | 4-tier AI router (`grounded`, `llamacpp`, `ollama`, DLP/SSRF-hardened `remote`) | M3 ✅ |
 | `preflight.py` | Deterministic snapshot, WIP guard, Sixth-Law DLP, and UKS gate preflight checker | M3 ✅ |
 | `mcp_server.py` | Native Outbound MCP `2025-11-25` JSON-RPC 2.0 stdio server (12 tools) | M3 ✅ |
-| `server.py` + `ui/` | Hardened loopback HTTP/SSE server + Zero-CDN Dual-Surface UI (`/` + `/overview/`) | M4 🚧 |
+| `report.py` | Standalone Zero-CDN printable HTML Project Report & Status generator | M4 ✅ |
+| `server.py` + `ui/` | Hardened loopback HTTP/SSE server + Zero-CDN Dual-Surface UI (`/` + `/overview/`) | M4 ✅ |
 
 ---
 

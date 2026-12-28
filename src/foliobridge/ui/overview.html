@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolioBridge — Executive Overview &amp; Project Report</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+          <path d="M10 46 L24 18 L34 36 L44 20 L54 46" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="18" r="5" fill="#f59e0b"/>
+          <circle cx="44" cy="20" r="5" fill="#f59e0b"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">FolioBridge</h1>
+        <span class="brand-sub" id="ovSubtitle">Executive Overview &amp; Plain-English Status</span>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Surface navigation">
+      <a class="nav-pill" href="/">Control Center</a>
+      <a class="nav-pill active" href="/overview/">Executive Overview</a>
+      <a class="nav-pill" href="/api/report/html" target="_blank" rel="noopener">Open Printable Report</a>
+      <a class="nav-pill primary" id="generateReportBtn" href="/api/report/html?download=1">Generate Project Report &amp; Status (HTML)</a>
+    </nav>
+  </header>
+
+  <main class="overview-shell">
+    <!-- TOP EXECUTIVE SUMMARY & BREAKDOWN -->
+    <section class="hero-banner" id="executiveSummary">
+      <div class="panel-head" style="margin-bottom:6px;">
+        <div>
+          <h1 id="ovHeadline">Portfolio Executive Summary &amp; Breakdown</h1>
+          <p class="small muted" id="ovMetaLine" style="margin:0;">Loading transparent 5-factor priorities and UKS gates…</p>
+        </div>
+        <div class="form-row" style="margin:0;">
+          <a class="btn btn-amber" href="/api/report/html?download=1">Download Standalone HTML Report</a>
+        </div>
+      </div>
+
+      <div class="focus-callout" id="focusCallout">Calculating your #1 highest-leverage project…</div>
+      <div class="kpi-grid" id="ovKpiGrid" style="margin-top:16px; margin-bottom:0;"></div>
+    </section>
+
+    <!-- PRIORITY COMPARISON CHART (PURE ZERO-CDN CSS/HTML) -->
+    <section class="panel" style="margin-bottom:20px;">
+      <div class="panel-head">
+        <h2>Priority Score Ranking (5-Factor Transparent Model + UKS Force Multiplier)</h2>
+        <span class="small muted">Impact 30% · Finish Proximity 25% · UKS Force Multiplier 20% · Health 15% · Cleanliness 10%</span>
+      </div>
+      <div class="chart-list" id="priorityChart"></div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="form-row" style="margin-bottom:16px;">
+      <button type="button" class="tab-btn active tier-filter" data-tier="all">All Projects</button>
+      <button type="button" class="tab-btn tier-filter" data-tier="priority">Priority Focus</button>
+      <button type="button" class="tab-btn tier-filter" data-tier="core">Core Active</button>
+      <button type="button" class="tab-btn tier-filter" data-tier="rd">R&amp;D</button>
+      <button type="button" class="tab-btn tier-filter" data-tier="merged">Consolidated</button>
+      <input class="input grow" id="ovSearch" type="search" placeholder="Search projects, next steps, or UKS gates…">
+    </div>
+
+    <!-- PRIORITY PROJECTS ON TOP -->
+    <section id="prioritySection">
+      <div class="panel-head">
+        <h2>Priority Projects (Start Here)</h2>
+        <span class="chip warn" id="priorityCountChip">0 Priority</span>
+      </div>
+      <div id="priorityCards"></div>
+    </section>
+
+    <!-- FULL PORTFOLIO BREAKDOWN -->
+    <section id="fullBreakdownSection" style="margin-top:24px;">
+      <div class="panel-head">
+        <h2>Full Portfolio Breakdown</h2>
+        <span class="chip" id="otherCountChip">0 Projects</span>
+      </div>
+      <div id="otherCards"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/overview.js" defer></script>
+</body>
+</html>

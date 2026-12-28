@@ -31,7 +31,6 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -50,6 +49,10 @@ fb = "foliobridge.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.package-data]
+foliobridge = ["council/*.json", "council/*/*.md", "ui/*.html", "ui/*.css", "ui/*.js"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

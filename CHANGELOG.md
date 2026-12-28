@@ -2,6 +2,26 @@
 
 All notable changes to **FolioBridge** are documented in this file.
 
+## [0.1.0-alpha.4] - 2026-12-28 (Milestone 4 — Zero-CDN Dual-Surface Web UI, Printable HTML Report & Launchers + Mode 3B Audit)
+
+### Added
+- **Hardened Loopback-Only HTTP/SSE Dual-Surface Server (`foliobridge.server`):**
+  - Enforces **Loopback Sovereignty** (`127.0.0.1`, `localhost`, `::1` only; rejects `0.0.0.0` and LAN binds), strict **Zero-CDN CSP**, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, inline SVG `/favicon.ico`, and path-traversal isolation.
+  - Complete local REST + live incremental SSE API (`/api/health`, `/api/overview`, `/api/tasks`, `/api/uks/*`, `/api/memory/*`, `/api/engines`, `/api/meridian/chat`, `/api/meridian/stream`, `/api/preflight`, `/api/hardware`, `/api/report/html`).
+- **Zero-CDN Film Noir Dual-Surface Frontend (`src/foliobridge/ui/`):**
+  - **`/` Control Center (`index.html`, `control.js`, `styles.css`):** 4-column WIP-guarded Kanban with exit-evidence completion modal, persistent Meridian Conductor rail with live SSE streaming & confirmable `Add task:` cards, Zero-VRAM UKS graph/gate inspector & pending proposal quarantine review, Playbook Memory FTS5 search & quarantined MCP lesson review + ChatML JSONL export, and 1-click Preflight & Hardware Envelope checks.
+  - **`/overview/` Executive Overview (`overview.html`, `overview.js`):** Plain-English Executive Summary & Breakdown at the top, Priority Projects spotlight first, Zero-CDN pure-CSS 5-factor priority comparison chart, inherited UKS gates, numbered Suggested Next Steps, copyable Handoff Prompts for every repo, and 1-click Download / Open Printable HTML Report buttons.
+- **Standalone Printable HTML Project Report Generator (`foliobridge.report`):** Self-contained Zero-CDN HTML5 document with `@media print` support, strict HTML escaping, priority projects on top, full portfolio breakdown, next steps, and copyable handoff prompts (`foliobridge report --out ...` and `GET /api/report/html?download=1`).
+- **CLI & Cross-Platform Launchers:** Wired `foliobridge serve [--host --port --open --overview]` and `foliobridge report [--out]`, packaged `ui/*` & `council/*` in `pyproject.toml`, and added interactive launcher menus (`scripts/foliobridge-menu.bat` for Windows, `scripts/foliobridge-menu.sh` for macOS/Linux).
+
+### Hardened (Closed-Loop Mode 3B Acute Surgical Audit)
+- `SEC-M4-01`: Tightened loopback CSRF defense on `POST`/`PATCH`/`DELETE` to verify exact bound port on `Host` and `Origin` headers plus `Sec-Fetch-Site` (`same-origin` / `none`), preventing cross-port localhost attacks.
+- `SEC-M4-02`: Synced verified UI exit evidence (`PATCH /api/tasks/<id>`) into Zero-VRAM UKS (`caused_outcome` + `part_of`) for full parity with MCP `folio_log_exit_evidence`, and hardened task-ID path segment checks.
+- `SEC-M4-03`: Removed inline `onclick` handler from generated HTML reports, sanitized `prompt_id` slugs, and rejected chunked `Transfer-Encoding` on local JSON endpoints so `MAX_JSON_BODY_BYTES` cannot be bypassed.
+- `CORR-M4-01`: Validated `agent` against `COUNCIL_AGENTS` on chat/stream routes and gracefully handled mid-stream `BrokenPipeError` / `ConnectionResetError` disconnects.
+- `CORR-M4-02`: Normalized `\r\n` SSE framing and per-frame event resets in `ui/control.js`, plus Escape-key / backdrop dismissal on the exit-evidence modal.
+- `CORR-M4-03`: Enabled dynamic `socket.AF_INET6` selection in `FolioBridgeHTTPServer` when binding `::1`.
+
 ## [0.1.0-alpha.3] - 2026-12-27 (Milestone 3 — 4-Tier AI Router, Preflight Gate & 12-Tool Native MCP Server + Mode 3B Audit)
 
 ### Added

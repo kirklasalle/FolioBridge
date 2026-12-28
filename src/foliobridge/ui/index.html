@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolioBridge — Meridian Control Center</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+          <path d="M10 46 L24 18 L34 36 L44 20 L54 46" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="18" r="5" fill="#f59e0b"/>
+          <circle cx="44" cy="20" r="5" fill="#f59e0b"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">FolioBridge</h1>
+        <span class="brand-sub" id="workspaceSubtitle">Loading local workspace…</span>
+      </div>
+    </div>
+
+    <div class="status-strip">
+      <span class="chip" id="wipChip">WIP —</span>
+      <span class="chip" id="engineChip">Engine —</span>
+      <span class="chip" id="uksChip">UKS —</span>
+      <span class="chip" id="quarantineChip">Quarantine —</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Surface navigation">
+      <a class="nav-pill active" href="/">Control Center</a>
+      <a class="nav-pill" href="/overview/">Executive Overview</a>
+      <a class="nav-pill primary" href="/api/report/html?download=1">Download HTML Report</a>
+    </nav>
+  </header>
+
+  <main class="control-layout">
+    <section class="workspace-main">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="kanban">Focus Kanban</button>
+        <button type="button" class="tab-btn" data-tab="uks">Zero-VRAM UKS &amp; Gates</button>
+        <button type="button" class="tab-btn" data-tab="memory">Playbook Memory</button>
+        <button type="button" class="tab-btn" data-tab="preflight">Preflight &amp; Hardware</button>
+      </div>
+
+      <!-- TAB 1: FOCUS KANBAN -->
+      <div class="tab-pane active panel" id="tab-kanban">
+        <div class="panel-head">
+          <h2>WIP-Guarded Portfolio Kanban</h2>
+          <div class="form-row" style="margin:0;">
+            <select class="select" id="filterProject" aria-label="Filter by project">
+              <option value="">All Projects</option>
+            </select>
+            <select class="select" id="filterQuadrant" aria-label="Filter by quadrant">
+              <option value="">All Quadrants</option>
+              <option value="do_now">Do Now</option>
+              <option value="schedule">Schedule</option>
+              <option value="delegate">Delegate</option>
+              <option value="park">Park</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="addTaskForm" class="form-row">
+          <input class="input grow" id="newTaskTitle" type="text" placeholder="Add a concrete task (e.g., Harden JWT expiry test)..." required>
+          <select class="select" id="newTaskProject" aria-label="Project">
+            <option value="">Portfolio-wide</option>
+          </select>
+          <select class="select" id="newTaskStatus" aria-label="Initial status">
+            <option value="queued">Queued</option>
+            <option value="in_progress">In Progress</option>
+            <option value="blocked">Blocked</option>
+          </select>
+          <select class="select" id="newTaskQuadrant" aria-label="Quadrant">
+            <option value="do_now">Do Now</option>
+            <option value="schedule">Schedule</option>
+            <option value="delegate">Delegate</option>
+            <option value="park">Park</option>
+          </select>
+          <button type="submit" class="btn btn-amber">+ Add Task</button>
+        </form>
+
+        <div class="kanban-grid" id="kanbanBoard">
+          <div class="kanban-col" data-status="queued">
+            <div class="kanban-col-head"><span>Queued</span><span id="cnt-queued">0</span></div>
+            <div class="list-stack" id="col-queued"></div>
+          </div>
+          <div class="kanban-col col-wip" data-status="in_progress">
+            <div class="kanban-col-head"><span>In Progress (WIP Guard)</span><span id="cnt-in_progress">0</span></div>
+            <div class="list-stack" id="col-in_progress"></div>
+          </div>
+          <div class="kanban-col col-blocked" data-status="blocked">
+            <div class="kanban-col-head"><span>Blocked</span><span id="cnt-blocked">0</span></div>
+            <div class="list-stack" id="col-blocked"></div>
+          </div>
+          <div class="kanban-col col-done" data-status="done">
+            <div class="kanban-col-head"><span>Done (Verified)</span><span id="cnt-done">0</span></div>
+            <div class="list-stack" id="col-done"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ZERO-VRAM UKS & GATES -->
+      <div class="tab-pane panel" id="tab-uks">
+        <div class="panel-head">
+          <h2>Zero-VRAM Universal Knowledge Store (0 MB VRAM)</h2>
+          <button type="button" class="btn" id="refreshUksBtn">Refresh Graph</button>
+        </div>
+
+        <div class="split-2">
+          <div>
+            <h3>Inspect Node &amp; Inherited Safety Gates</h3>
+            <div class="form-row">
+              <select class="select grow" id="uksNodeSelect" aria-label="Select project node"></select>
+              <button type="button" class="btn btn-amber" id="uksInspectBtn">Query 2-Hop Subgraph</button>
+            </div>
+            <div id="uksGatesBox" class="list-stack"></div>
+            <pre class="code-box" id="uksEdgesBox" style="margin-top:10px;">Select a project node to inspect verified UKS edges.</pre>
+          </div>
+
+          <div>
+            <h3>Anti-Poisoning Quarantine (Pending UKS Proposals)</h3>
+            <div id="uksProposalsList" class="list-stack"></div>
+            <h3 style="margin-top:16px;">Propose New UKS Link</h3>
+            <form id="uksProposeForm" class="list-stack">
+              <div class="form-row" style="margin:0;">
+                <input class="input grow" id="uksSrc" placeholder="source_id (e.g. project:PulseCLI)" required>
+                <select class="select" id="uksRel">
+                  <option value="depends_on">depends_on</option>
+                  <option value="blocks">blocks</option>
+                  <option value="requires_gate">requires_gate</option>
+                  <option value="part_of">part_of</option>
+                  <option value="uses_runtime">uses_runtime</option>
+                </select>
+                <input class="input grow" id="uksTgt" placeholder="target_id (e.g. project:AtlasAPI)" required>
+              </div>
+              <div class="form-row" style="margin:0;">
+                <input class="input grow" id="uksRationale" placeholder="Why this link matters (DLP checked)...">
+                <button type="submit" class="btn btn-amber">Submit to Quarantine</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PLAYBOOK MEMORY -->
+      <div class="tab-pane panel" id="tab-memory">
+        <div class="panel-head">
+          <h2>Playbook Memory (SQLite WAL + FTS5 BM25)</h2>
+          <div class="form-row" style="margin:0;">
+            <span class="chip" id="loraChip">LoRA Readiness —</span>
+            <a class="btn btn-emerald" href="/api/memory/export?download=1">Export ChatML JSONL</a>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div>
+            <h3>Search &amp; Record Approved Lessons</h3>
+            <form id="memSearchForm" class="form-row">
+              <input class="input grow" id="memSearchInput" placeholder="Search lessons (e.g., WIP, DLP, audit, VRAM)...">
+              <button type="submit" class="btn">Search</button>
+            </form>
+            <form id="memAddForm" class="list-stack" style="margin-bottom:14px;">
+              <textarea class="textarea" id="memGuidance" placeholder="Record a verified engineering or PM lesson (Sixth-Law DLP guarded)..." required></textarea>
+              <div class="form-row" style="margin:0;">
+                <select class="select" id="memProject">
+                  <option value="">Portfolio-wide</option>
+                </select>
+                <select class="select" id="memCategory">
+                  <option value="prosperity">prosperity</option>
+                  <option value="priority">priority</option>
+                  <option value="architecture">architecture</option>
+                  <option value="security">security</option>
+                  <option value="hardware">hardware</option>
+                  <option value="delivery">delivery</option>
+                  <option value="governance">governance</option>
+                  <option value="retrospective">retrospective</option>
+                </select>
+                <button type="submit" class="btn btn-amber">Save Lesson</button>
+              </div>
+            </form>
+            <div id="memLessonsList" class="list-stack"></div>
+          </div>
+
+          <div>
+            <h3>Quarantined MCP Lessons (Awaiting Operator Review)</h3>
+            <p class="small muted">External coding agents calling <code>memory_record_lesson</code> land here first so they can never poison Meridian's active memory.</p>
+            <div id="memPendingList" class="list-stack"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PREFLIGHT & HARDWARE -->
+      <div class="tab-pane panel" id="tab-preflight">
+        <div class="panel-head">
+          <h2>Deterministic Preflight, 4-Tier Engines &amp; Host Silicon</h2>
+          <div class="form-row" style="margin:0;">
+            <select class="select" id="preflightProject">
+              <option value="">Whole Workspace</option>
+            </select>
+            <button type="button" class="btn btn-amber" id="runPreflightBtn">Run Preflight</button>
+            <button type="button" class="btn" id="probeHardwareBtn">Probe Host Silicon</button>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div>
+            <h3>Workspace Preflight Gates</h3>
+            <div id="preflightResults" class="list-stack"></div>
+            <h3 style="margin-top:16px;">4-Tier AI Inference Status</h3>
+            <div id="enginesStatusBox" class="list-stack"></div>
+          </div>
+          <div>
+            <h3>Hardware Compute Envelope (Redacted)</h3>
+            <div id="hardwareSummaryBox" class="list-stack">
+              <p class="small muted">Click <strong>Probe Host Silicon</strong> to inspect CPU, RAM, GPU VRAM, and recommended local LLM tier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSISTENT RIGHT RAIL: MERIDIAN EXECUTIVE CONDUCTOR -->
+    <aside class="panel meridian-rail" aria-label="Meridian AI Conductor">
+      <div class="panel-head" style="margin-bottom:0;">
+        <div>
+          <h2>Meridian Conductor</h2>
+          <span class="small muted">Dual-Plane Prosperity Advisor · Live SSE</span>
+        </div>
+        <span class="chip ok" id="meridianEvalChip">Ready</span>
+      </div>
+
+      <div class="form-row" style="margin:0;">
+        <select class="select" id="meridianAgent" aria-label="Council agent">
+          <option value="meridian">Meridian (PM Conductor)</option>
+          <option value="ariadne">Ariadne (Archivist)</option>
+          <option value="mercury">Mercury (Research)</option>
+          <option value="athena">Athena (Security)</option>
+        </select>
+        <select class="select" id="meridianMode" aria-label="AI Engine Tier">
+          <option value="auto">Auto (4-Tier)</option>
+          <option value="grounded">Grounded (0 VRAM)</option>
+          <option value="llamacpp">llama.cpp</option>
+          <option value="ollama">Ollama</option>
+          <option value="remote">BYOK Remote</option>
+        </select>
+        <select class="select grow" id="meridianProject" aria-label="Focus project">
+          <option value="">Whole Portfolio</option>
+        </select>
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="btn btn-xs quick-prompt" data-prompt="What should I finish first today?">Top Priority</button>
+        <button type="button" class="btn btn-xs quick-prompt" data-prompt="Audit our current WIP focus and risks.">WIP &amp; Risk Check</button>
+        <button type="button" class="btn btn-xs quick-prompt" data-prompt="Add task: Run Mode 3B periodic audit before next tag">Propose Audit Task</button>
+      </div>
+
+      <div class="chat-feed" id="chatFeed">
+        <div class="msg msg-assistant">
+          <div class="msg-head"><strong>Meridian</strong><span>grounded · 0 MB VRAM</span></div>
+          <div>Ready when you are. Ask what to finish next, inspect UKS safety gates, or type <code>Add task: ...</code> to preview a confirmable task card.</div>
+        </div>
+      </div>
+
+      <form id="meridianForm" class="list-stack" style="gap:8px;">
+        <textarea class="textarea" id="meridianInput" placeholder="Ask Meridian or type 'Add task: ...' (Sixth-Law DLP active)..." required></textarea>
+        <div class="form-row" style="margin:0; justify-content:space-between;">
+          <span class="small muted" id="streamStatus">Idle</span>
+          <button type="submit" class="btn btn-amber" id="meridianSendBtn">Send Briefing</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Exit Evidence Modal -->
+  <div class="modal-backdrop" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evidenceModalTitle">
+    <div class="modal-card">
+      <h3 id="evidenceModalTitle">Log Verifiable Exit Evidence</h3>
+      <p class="small muted">Before marking a task done, attach a commit SHA, passing test run, or verified deliverable (DLP checked).</p>
+      <form id="evidenceForm" class="list-stack">
+        <input type="hidden" id="evidenceTaskId">
+        <input class="input" id="evidenceInput" placeholder="e.g., commit a1b2c3d | pytest 23/23 pass" required minlength="3">
+        <div class="form-row" style="margin:0; justify-content:flex-end;">
+          <button type="button" class="btn" id="evidenceCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-amber">Confirm &amp; Mark Done</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/control.js" defer></script>
+</body>
+</html>
