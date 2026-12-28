@@ -7,7 +7,7 @@
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/pip%20deps-0-6366f1?style=flat-square">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-334155?style=flat-square">
   <img alt="v0.1.0 GA" src="https://img.shields.io/badge/release-v0.1.0-10b981?style=flat-square">
-  <a href="https://kirklasalle.github.io/FolioBridge/"><img alt="Live Demo" src="https://img.shields.io/badge/live%20demo-GitHub%20Pages-f59e0b?style=flat-square"></a>
+  <a href="https://github.com/kirklasalle/FolioBridge/wiki"><img alt="Illustrated Wiki" src="https://img.shields.io/badge/wiki-12%20guides-f59e0b?style=flat-square"></a>
 </p>
 
 # FolioBridge
@@ -27,9 +27,11 @@ So I built **FolioBridge**. No cloud account. No Docker. **Zero pip dependencies
 </p>
 
 <p align="center">
-  <strong><a href="https://kirklasalle.github.io/FolioBridge/">Try the Interactive Live Demo (GitHub Pages)</a></strong>
-  &nbsp;·&nbsp;
   <strong><a href="docs/assets/foliobridge_pitch_20s_noir.mp4">Watch the 20-Second Film Noir Pitch Video (MP4)</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="https://github.com/kirklasalle/FolioBridge/wiki">Read the 12-Page Illustrated Wiki</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="https://github.com/kirklasalle/FolioBridge/releases/tag/v0.1.0">Download v0.1.0 Release &amp; Sample HTML Report</a></strong>
 </p>
 
 ## What it actually does
@@ -106,7 +108,7 @@ This is an active indie build — here's what works today and what's landing nex
 - [x] **M2 (`v0.1.0-alpha.2`):** Zero-VRAM SQLite **UKS** graph (`uks_nodes`, `uks_edges`, `uks_proposals`, monotonic `requires_gate`, anti-poisoning write gate), transparent 5-factor priority + critical-path scorer (`foliobridge uks` & `foliobridge priority`), and Mode 3B Acute Audit pass.
 - [x] **M3 (`v0.1.0-alpha.3`):** 4-tier AI router (instant 0-VRAM Grounded mode, `llama.cpp` keyfile bridge, Ollama + dual-VRAM guard, DLP/SSRF-hardened BYOK remote), deterministic `foliobridge preflight` gate, 12-tool native **MCP `2025-11-25`** stdio server (`foliobridge mcp`), and Mode 3B Acute Audit pass.
 - [x] **M4 (`v0.1.0-alpha.4`):** Zero-CDN local Dual-Surface Web UI (`/` Control Center with live Meridian SSE streaming, WIP-guarded Kanban, UKS/Memory quarantine review + `/overview/` Executive Summary & 1-click printable HTML Project Report with copyable prompts), cross-platform menu launchers (`scripts/`), and Mode 3B Acute Audit pass.
-- [x] **M5 (`v0.1.0` Public Launch — live now):** 20-second Film Noir pitch video (720p30 + Noir underscore), interactive Zero-CDN GitHub Pages live demo (`https://kirklasalle.github.io/FolioBridge/`), final Mode 1 Full Agnostic Pre-Release Audit (`GO`), full illustrated Wiki sync, and public `v0.1.0` GA release!
+- [x] **M5 (`v0.1.0` Public Launch — live now):** 20-second Film Noir pitch video (720p30 + Noir underscore), 6 live UI screencaptures, final Mode 1 Full Agnostic Pre-Release Audit (`GO`), 12-page illustrated GitHub Wiki, and public `v0.1.0` GA release!
 
 ---
 

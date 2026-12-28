@@ -7,15 +7,14 @@ All notable changes to **FolioBridge** are documented in this file.
 ### Highlights
 - **First General Availability Public Release (`Apache-2.0`, `0` third-party pip dependencies, `0` external UI CDNs).**
 - **20-Second Film Noir Launch Pitch Video (`docs/assets/foliobridge_pitch_20s_noir.mp4`):** 1280x720 30fps H.264 showcase with kinetic Noir HUD titles, smooth transitions across all core capabilities, and synthesized Film Noir ambient underscore.
-- **Interactive Zero-CDN GitHub Pages Live Demo (`scripts/build_pages_demo.py`, `.github/workflows/pages.yml`):** Auto-generated from the real `foliobridge demo` engine with interactive priority filtering, transparent 5-factor bars, embedded 20s pitch video, copyable handoff prompts, and downloadable standalone HTML report at `https://kirklasalle.github.io/FolioBridge/`.
-- **Illustrated GitHub Wiki & Discussions:** All 9 illustrated Film Noir Wiki guides synced live alongside active community Discussions.
+- **12-Page Illustrated GitHub Wiki & Live UI Screencaptures:** Full beginner-friendly Wiki handbook (`https://github.com/kirklasalle/FolioBridge/wiki`) with persistent sidebar/footer, 6 live UI screencaptures, 8 Noir illustrations, and active Discussions.
 
 ### Mode 1 Full Agnostic Pre-Release Audit (`GO`) & Live Chrome Verification
 - Verified **0** secrets, tokens, personal user home paths, personal drive roots, or legacy brand strings across the entire Git history (`git log --all -p`) and working tree.
-- Verified **0** broken local markdown links across `README.md`, `docs/*.md`, and `wiki/*.md`, and **0** external CDN links across `src/foliobridge/ui/` and the generated Pages demo.
-- Live headless Chrome E2E verification across `/`, `/overview/`, and `/api/report/html`: **0** console errors, **0** uncaught page errors, **0** failed requests, **0** external CDN requests, and real live screenshots captured into `docs/assets/screenshot_*.png`.
+- Verified **0** broken local markdown links across `README.md`, `docs/*.md`, and `wiki/*.md`, and **0** external CDN links across `src/foliobridge/ui/`.
+- Live headless Chrome E2E verification across `/`, `/overview/`, and `/api/report/html`: **0** console errors, **0** uncaught page errors, **0** failed requests, **0** external CDN requests, and 6 real live screenshots captured into `docs/assets/screenshot_*.png`.
 - `CORR-M5-01`: Fixed `ui/control.js` to read `source_id`/`relation`/`target_id` from nested `proposal.payload` in the UKS Quarantine panel (caught during live screenshot inspection).
-- Strengthened `tests/test_public_hygiene.py` and `.github/workflows/ci.yml` to enforce Zero-CDN checks, `scripts/` linting, and static Pages build smoke tests on every push.
+- Strengthened `tests/test_public_hygiene.py` and `.github/workflows/ci.yml` to enforce Zero-CDN checks on every push.
 
 ## [0.1.0-alpha.4] - 2026-12-28 (Milestone 4 — Zero-CDN Dual-Surface Web UI, Printable HTML Report & Launchers + Mode 3B Audit)
 
