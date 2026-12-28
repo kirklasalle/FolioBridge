@@ -8,6 +8,7 @@
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-334155?style=flat-square">
   <img alt="v0.1.0 GA" src="https://img.shields.io/badge/release-v0.1.0-10b981?style=flat-square">
   <a href="https://github.com/kirklasalle/FolioBridge/wiki"><img alt="Illustrated Wiki" src="https://img.shields.io/badge/wiki-12%20guides-f59e0b?style=flat-square"></a>
+  <a href="https://youtu.be/TSN281VLtus"><img alt="20s Pitch Video on YouTube" src="https://img.shields.io/badge/YouTube-20s%20Pitch%20Video-ef4444?style=flat-square&logo=youtube&logoColor=white"></a>
 </p>
 
 # FolioBridge
@@ -23,11 +24,13 @@ So I built **FolioBridge**. No cloud account. No Docker. **Zero pip dependencies
 ---
 
 <p align="center">
-  <img src="docs/assets/anim_foliobridge_noir.gif" alt="FolioBridge Noir Preview" width="92%">
+  <a href="https://youtu.be/TSN281VLtus" title="Watch the 20-Second FolioBridge Film Noir Pitch Video on YouTube">
+    <img src="docs/assets/anim_foliobridge_noir.gif" alt="Watch the 20-Second FolioBridge Film Noir Pitch Video on YouTube" width="92%">
+  </a>
 </p>
 
 <p align="center">
-  <strong><a href="docs/assets/foliobridge_pitch_20s_noir.mp4">Watch the 20-Second Film Noir Pitch Video (MP4)</a></strong>
+  <strong><a href="https://youtu.be/TSN281VLtus">Watch the 20-Second Film Noir Pitch Video (YouTube)</a></strong>
   &nbsp;·&nbsp;
   <strong><a href="https://github.com/kirklasalle/FolioBridge/wiki">Read the 12-Page Illustrated Wiki</a></strong>
   &nbsp;·&nbsp;

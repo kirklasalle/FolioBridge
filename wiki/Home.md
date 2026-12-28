@@ -6,7 +6,9 @@ Welcome! This Wiki is your friendly, step-by-step handbook for installing, runni
 
 Everything in FolioBridge runs on **Python 3.11+ standard library only** (`0` third-party `pip` packages, `0` Docker containers, `0` external UI CDNs, `0` cloud lock-in). Your data stays in a private local folder on your own machine.
 
-![FolioBridge Animated Walkthrough](assets/anim_foliobridge_noir.gif)
+[![Watch the 20-Second FolioBridge Film Noir Pitch Video on YouTube](assets/anim_foliobridge_noir.gif)](https://youtu.be/TSN281VLtus)
+
+> **Watch the 20-Second Film Noir Pitch Video on YouTube:** https://youtu.be/TSN281VLtus
 
 ---
 
