@@ -118,7 +118,7 @@ If you want the deeper details without digging through source code first:
 - **[Periodic Audit Protocol (`v2.1`)](docs/AUDIT_PROTOCOL.md)** — the 3-mode read-only Principal-Engineer audit playbook (*Begin → Complete Milestones → Audit → Repeat Until Complete*)
 - **[Developer Guide](docs/DEVELOPER_GUIDE.md)** — module map, UKS design, MCP stdio rules, and running tests
 - **[PRD](docs/PRD.md)** — full design spec and `v0.1` → `v0.2` plan
-- **[Illustrated Wiki](wiki/Home.md)** — 9 deep-dive pages covering Quickstart, Periodic Audit Cycle, UKS, MCP, Hardware, Meridian, and Security
+- **[Illustrated Wiki](https://github.com/kirklasalle/FolioBridge/wiki)** — 11+ step-by-step illustrated guides (Quickstart, Control Center & Kanban, Executive Overview & Reports, Periodic Audit Cycle, UKS, MCP, Hardware, Meridian, CLI Reference & Security)
 - **[MCP Client Snippets](configs/mcp-clients/)** — drop-in JSON configs for Claude Code, Cursor, Windsurf, Antigravity & Claude Desktop
 - **[Changelog](CHANGELOG.md)** & **[Security Policy](SECURITY.md)**
 
