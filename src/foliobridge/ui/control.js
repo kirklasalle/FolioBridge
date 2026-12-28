@@ -259,9 +259,13 @@
       pList.appendChild(mk('p', { class: 'small muted' }, 'Quarantine clean — 0 pending UKS proposals.'));
     } else {
       for (const p of props) {
+        const pl = p.payload || {};
+        const summaryLabel = pl.source_id
+          ? `#${p.proposal_id}: ${pl.source_id} --${pl.relation || p.action_type}--> ${pl.target_id || ''}`
+          : `#${p.proposal_id}: ${p.action_type || 'proposal'} (${pl.node_id || pl.label || 'update'})`;
         const row = mk('div', { class: 'item-row' });
         const head = mk('div', { class: 'item-row-head' });
-        head.appendChild(mk('strong', {}, `#${p.proposal_id}: ${p.source_id} --${p.relation}--> ${p.target_id}`));
+        head.appendChild(mk('strong', {}, summaryLabel));
         head.appendChild(mk('span', { class: 'chip warn' }, `by ${p.proposed_by}`));
         row.appendChild(head);
         if (p.rationale) row.appendChild(mk('p', { class: 'small muted', style: 'margin:0;' }, p.rationale));

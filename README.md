@@ -32,6 +32,28 @@ So I built **FolioBridge**. No cloud account. No Docker. **Zero pip dependencies
   <strong><a href="docs/assets/foliobridge_pitch_20s_noir.mp4">Watch the 20-Second Film Noir Pitch Video (MP4)</a></strong>
 </p>
 
+## FolioBridge in Action (Real Screenshots)
+
+Every screenshot below is captured directly from a live local `foliobridge serve` session (`0` pip dependencies, `0` external CDNs, `0` browser console errors):
+
+### 1. Control Center (`/`) — WIP-Guarded Kanban & Live Meridian SSE Streaming
+![FolioBridge Control Center Live Screenshot](docs/assets/screenshot_control_center.png)
+*Four-column Kanban with `WIP <= 3` Focus Guard, verifiable exit evidence on completed tasks, and Meridian streaming live SSE briefings with one-click confirmable task cards.*
+
+### 2. Executive Overview (`/overview/`) — Plain-English Breakdown & Copyable Handoff Prompts
+![FolioBridge Executive Overview Live Screenshot](docs/assets/screenshot_executive_overview.png)
+*Priority projects pinned on top, transparent 5-factor scoring bars, inherited UKS safety gates, numbered next steps, and one-click copyable Principal-Engineer handoff prompts for every repo.*
+
+### 3. Zero-VRAM UKS Graph, Inherited Safety Gates & Anti-Poisoning Quarantine
+![FolioBridge Zero-VRAM UKS and Quarantine Live Screenshot](docs/assets/screenshot_uks_and_gates.png)
+*Monotonic non-overridable release gates inherited across the SQLite UKS graph at `0 MB` VRAM, paired with an operator quarantine queue for external MCP agent link proposals.*
+
+### 4. One-Click Standalone Printable HTML Project Report (`/api/report/html`)
+![FolioBridge Standalone HTML Report Live Screenshot](docs/assets/screenshot_html_report.png)
+*Export a self-contained, Zero-CDN HTML report with Priority Projects first, full portfolio table, next steps, and copyable prompts (`foliobridge report --out ...`).*
+
+---
+
 ## What it actually does
 
 - **Scans a folder full of repos without messing with them.** Point `foliobridge init` at your projects folder and it finds your git repos, counts real lines of code and test files, spots CI and `.specify/` specs, and writes starter briefs into a private `.foliobridge/` folder.
