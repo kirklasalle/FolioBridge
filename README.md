@@ -32,28 +32,6 @@ So I built **FolioBridge**. No cloud account. No Docker. **Zero pip dependencies
   <strong><a href="docs/assets/foliobridge_pitch_20s_noir.mp4">Watch the 20-Second Film Noir Pitch Video (MP4)</a></strong>
 </p>
 
-## FolioBridge in Action (Real Screenshots)
-
-Every screenshot below is captured directly from a live local `foliobridge serve` session (`0` pip dependencies, `0` external CDNs, `0` browser console errors):
-
-### 1. Control Center (`/`) — WIP-Guarded Kanban & Live Meridian SSE Streaming
-![FolioBridge Control Center Live Screenshot](docs/assets/screenshot_control_center.png)
-*Four-column Kanban with `WIP <= 3` Focus Guard, verifiable exit evidence on completed tasks, and Meridian streaming live SSE briefings with one-click confirmable task cards.*
-
-### 2. Executive Overview (`/overview/`) — Plain-English Breakdown & Copyable Handoff Prompts
-![FolioBridge Executive Overview Live Screenshot](docs/assets/screenshot_executive_overview.png)
-*Priority projects pinned on top, transparent 5-factor scoring bars, inherited UKS safety gates, numbered next steps, and one-click copyable Principal-Engineer handoff prompts for every repo.*
-
-### 3. Zero-VRAM UKS Graph, Inherited Safety Gates & Anti-Poisoning Quarantine
-![FolioBridge Zero-VRAM UKS and Quarantine Live Screenshot](docs/assets/screenshot_uks_and_gates.png)
-*Monotonic non-overridable release gates inherited across the SQLite UKS graph at `0 MB` VRAM, paired with an operator quarantine queue for external MCP agent link proposals.*
-
-### 4. One-Click Standalone Printable HTML Project Report (`/api/report/html`)
-![FolioBridge Standalone HTML Report Live Screenshot](docs/assets/screenshot_html_report.png)
-*Export a self-contained, Zero-CDN HTML report with Priority Projects first, full portfolio table, next steps, and copyable prompts (`foliobridge report --out ...`).*
-
----
-
 ## What it actually does
 
 - **Scans a folder full of repos without messing with them.** Point `foliobridge init` at your projects folder and it finds your git repos, counts real lines of code and test files, spots CI and `.specify/` specs, and writes starter briefs into a private `.foliobridge/` folder.
@@ -101,20 +79,22 @@ If you want the `foliobridge` / `fb` command directly on your `PATH`, install it
 
 ## A quick look inside
 
-| Focus Kanban & Meridian | Zero-VRAM UKS Graph Memory |
-| :---: | :---: |
-| ![Meridian Control Center](docs/assets/control_center_noir.png) | ![Zero-VRAM UKS Graph Memory](docs/assets/arch_uks_noir.png) |
-| *Three active slots max, real test numbers, and a sidekick that helps you finish what you started.* | *Weighted links and release gates in plain SQLite. Fast for scripts, safe from LLM hallucinations.* |
+Real screencaptures from a live local `foliobridge serve` session (`0` pip dependencies, `0` external CDNs, `0` browser console errors):
 
-| Native MCP Bridge | Honest Hardware Sizing |
+| Control Center (`/`) — Focus Kanban & Live Meridian SSE | Executive Overview (`/overview/`) — Priorities & Prompts |
 | :---: | :---: |
-| ![Native MCP Bridge](docs/assets/mcp_bridge_noir.png) | ![Hardware-Aware Local AI](docs/assets/hardware_silicon_noir.png) |
-| *Hand tasks, rules, and context straight to Claude Code, Cursor, Windsurf, or Antigravity.* | *No assumptions about your rig — checks your real GPU and RAM before touching a model.* |
+| ![FolioBridge Control Center](docs/assets/screenshot_control_center.png) | ![FolioBridge Executive Overview](docs/assets/screenshot_executive_overview.png) |
+| *`WIP <= 3` Focus Guard Kanban, exit evidence on completed tasks, and Meridian live SSE streaming with one-click confirmable task cards.* | *Priority projects pinned on top, transparent 5-factor score bars, inherited UKS gates, next steps, and copyable handoff prompts.* |
 
-| Periodic Audit Cycle | Sixth-Law DLP & Loopback Sovereignty |
+| Zero-VRAM UKS Graph & Anti-Poisoning Quarantine | Playbook Memory (FTS5), MCP Quarantine & LoRA Export |
 | :---: | :---: |
-| ![Periodic Audit Cycle](docs/assets/audit_cycle_noir.png) | ![Sixth-Law DLP & Loopback Sovereignty](docs/assets/security_dlp_noir.png) |
-| *Begin → Complete Milestones → Audit → Repeat Until Complete. Findings feed straight back into tasks, UKS gates, and memory.* | *Loopback-only local server with fail-closed secret and path protection.* |
+| ![FolioBridge Zero-VRAM UKS and Quarantine](docs/assets/screenshot_uks_and_gates.png) | ![FolioBridge Playbook Memory](docs/assets/screenshot_playbook_memory.png) |
+| *Monotonic non-overridable release gates at `0 MB` VRAM plus operator review queue for external MCP agent link proposals.* | *Local SQLite FTS5 lesson search, quarantined MCP agent submissions awaiting operator sign-off, and ChatML JSONL LoRA export.* |
+
+| Deterministic Preflight, 4-Tier Engines & Host Silicon | Standalone Printable HTML Project Report (`/api/report/html`) |
+| :---: | :---: |
+| ![FolioBridge Preflight and Hardware](docs/assets/screenshot_preflight_hardware.png) | ![FolioBridge Standalone HTML Report](docs/assets/screenshot_html_report.png) |
+| *One-click snapshot/WIP/DLP/UKS preflight checks, live 4-tier AI engine status, and redacted real GPU/RAM local LLM sizing.* | *Self-contained Zero-CDN HTML report (`foliobridge report --out ...`) with Priority Projects first, full table, and copyable prompts.* |
 
 ---
 
