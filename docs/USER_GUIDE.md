@@ -147,6 +147,8 @@ Shipping clean software across multiple repositories isn't a one-way line — it
    - Use **Mode 3 (`3A`/`3B`)** for a fast, exhaustive line-by-line check on one module or PR plus its 1-hop boundary.
 4. **Repeat Until Complete:** Turn confirmed blockers into focused Kanban tasks, lock verified gates into UKS, record hard-won lessons in `foliobridge memory --add`, extract novel ideas (`NOV-*`) into an R&D Continuity Register, and run the next loop until the audit verdict is **`GO`**.
 
+> **When to audit (and when to skip):** Match audit weight to the moment. During quick prototyping or tiny edits, stick to unit tests + fast `foliobridge preflight` (`< 2s`) so you stay in creative flow. Run **Mode 3B Acute Surgical** at milestone checkpoints or risky changes (auth, DB, server, MCP, networking), and reserve **Mode 1 Full Agnostic** for project kickoffs, major refactors, or right before a public release.
+
 ---
 
 ## 6. Privacy & Safety Guarantees

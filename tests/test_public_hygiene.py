@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-SKIP_PARTS = {".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".foliobridge", ".foliobridge-demo"}
+SKIP_PARTS = {".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".foliobridge", ".foliobridge-demo", "_site"}
 TEXT_SUFFIXES = {".py", ".md", ".toml", ".json", ".txt", ".html", ".css", ".js", ".yml", ".yaml", ".bat", ".ps1", ".sh"}
 
 # Assemble legacy/personal guard tokens dynamically so this test file stays clean.
@@ -53,3 +53,13 @@ def test_zero_personal_paths_secrets_or_legacy_tokens_in_repo() -> None:
                     continue
                 violations.append(f"{rel} [{label}]: {match.group(0)[:48]}")
     assert not violations, "Public hygiene violations detected:\n" + "\n".join(violations)
+
+
+def test_zero_external_cdn_links_in_ui_assets() -> None:
+    cdn_rx = re.compile(r"(?i)(?:cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|fonts\.googleapis\.com)")
+    ui_dir = REPO_ROOT / "src" / "foliobridge" / "ui"
+    assert ui_dir.is_dir()
+    for asset in ui_dir.rglob("*"):
+        if asset.is_file():
+            txt = asset.read_text(encoding="utf-8", errors="ignore")
+            assert not cdn_rx.search(txt), f"External CDN reference found in {asset.relative_to(REPO_ROOT)}"
